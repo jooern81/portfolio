@@ -3,247 +3,588 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Joo Ern's Portfolio Website</title>
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/7.0.0/normalize.min.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.css" integrity="sha256-46qynGAkLSFpVbEBog43gvNhfrOj+BmwXdxFgVK/Kvc=" crossorigin="anonymous" />  
-        
-        <!-- Update these with your own fonts -->
-        <link href="https://fonts.googleapis.com/css?family=Lora:400,700|Roboto+Slab:400,700&display=swap" rel="stylesheet"> 
-        
+        <title>Joo Ern Chin — designer × engineer × researcher</title>
+        <meta name="description" content="Portfolio of Joo Ern Chin: data analytics, engineering, product design, programming and research. Founding AI Engineer at Visa.">
+        <meta property="og:title" content="Joo Ern Chin — designer × engineer × researcher">
+        <meta property="og:description" content="Portfolio of Joo Ern Chin: data analytics, engineering, product design, programming and research. Founding AI Engineer at Visa.">
+        <meta property="og:image" content="https://jooern81.github.io/portfolio/img/joo-01.JPG">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+        <meta name="theme-color" content="#0c0d0e" media="(prefers-color-scheme: dark)">
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235de6f8'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='17' font-weight='700' text-anchor='middle' fill='%23111'%3Ej_%3C/text%3E%3C/svg%3E">
+        <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap">
         <link rel="stylesheet" href="style.css">
-
     </head>
     <body>
-
-
-        
-        <header>
-            <div class="logo">
-                <img src="img/devjoo.JPG" alt="" width=50% height=auto>
+        <a class="skip" href="#content">Skip to content</a>
+        <div class="progress" aria-hidden="true"></div>
+        <header class="site-nav">
+            <div class="wrap site-nav__inner">
+                <a class="logo" href="index.html" aria-label="Joo Ern Chin — home">joo<b>ern</b><span class="caret"></span></a>
+                <nav class="nav" id="nav" aria-label="Primary">
+                    <ul class="nav__list">
+                    <li class="nav__item"><a class="nav__link" href="#research"><span>02</span>research</a></li>
+                    <li class="nav__item"><a class="nav__link" href="#work"><span>03</span>work</a></li>
+                    <li class="nav__item"><a class="nav__link" href="#about"><span>04</span>about</a></li>
+                    <li class="nav__item"><a class="nav__link" href="#credentials"><span>05</span>credentials</a></li>
+                    <li class="nav__item"><a class="nav__link" href="#contact"><span>06</span>contact</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-tools">
+                    <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+                    <button class="icon-btn nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span class="hamburger"></span></button>
+                </div>
             </div>
-            <button class="nav-toggle" aria-label="toggle navigation">
-                <span class="hamburger"></span>
-            </button>
-            <nav class="nav">
-                <ul class="nav__list">
-                    <li class="nav__item"><a href="#home" class="nav__link">Home</a></li>
-                    <li class="nav__item"><a href="#services" class="nav__link">My Experience</a></li>
-                    <li class="nav__item"><a href="#about" class="nav__link">About Me</a></li>
-                    <li class="nav__item"><a href="#work" class="nav__link">My Work</a></li>
-                </ul>
-            </nav>
         </header>
-        
-        <!-- Introduction -->
-        <section class="intro" id="home">
-            <h1 class="section__title section__title--intro">
-                Hi, I am <strong>Joo Ern</strong>
-            </h1>
-            <p class="section__subtitle section__subtitle--intro">analyst | engineer</p>
-            <img src="img/joo-01.JPG" alt="a picture of Joo Ern smiling" class="intro__img">
-        </section>
-        
-        
-        <!-- My services -->
-        <section class="my-services" id="services">
-            <h2 class="section__title section__title--services">What I do</h2>
-            <div class="services">
-                <div class="service">
+
+        <main id="content">
+            <!-- Hero -->
+            <section class="hero" id="home">
+                <canvas class="hero__canvas" aria-hidden="true"></canvas>
+                <div class="wrap hero__inner">
+                    <div>
+                        <p class="hero__code" data-html='<span class="k">joo_roles</span> = [<span class="s">"data analyst"</span>, <span class="s">"engineer"</span>, <span class="s">"programmer"</span>, <span class="s">"designer"</span>, <span class="s">"researcher"</span>]' aria-label="joo_roles = data analyst, engineer, programmer, designer, researcher"><span class="k">joo_roles</span> = [<span class="s">"data analyst"</span>, <span class="s">"engineer"</span>, <span class="s">"programmer"</span>, <span class="s">"designer"</span>, <span class="s">"researcher"</span>]</p>
+                        <h1 class="hero__title">
+                            <span class="hero__hi">Hi, I am</span>
+                            <span class="hero__name"><span class="line"><span>Joo Ern</span></span><span class="line"><span class="outline">Chin</span><span class="dot">.</span></span></span>
+                        </h1>
+                        <p class="hero__roles"><span class="role">designer</span><span class="role-x">×</span><span class="role">engineer</span><span class="role-x">×</span><span class="role">researcher</span></p>
+                        <div class="hero__now">
+                            <span class="chip"><span class="pulse" aria-hidden="true"></span>Founding AI Engineer @ Visa</span>
+                            <span class="chip">EngD @ SMU</span>
+                            <a class="chip" href="#research">IEEE ICDM ’26 →</a>
+                            <a class="chip" href="#credentials">PMP · CSPO · CSM · Sec+ →</a>
+                        </div>
+                    </div>
+                    <div class="hero__photo">
+                        <div class="hero__photo-frame" data-parallax="-30"><img src="img/joo-01.JPG" alt="a picture of Joo Ern smiling" width="473" height="563"></div>
+                        <span class="hero__photo-tag">hello, world</span>
+                    </div>
+                </div>
+                <a class="hero__scroll" href="#services"><i></i>scroll</a>
+                <div class="hero__hud" aria-hidden="true"><span class="hud-mouse">hover to connect · hold still to synthesise</span><span class="hud-touch">touch &amp; hold to synthesise</span></div>
+            </section>
+
+            <div class="marquee" aria-hidden="true"><div class="marquee__track"><div class="marquee__group"><span class="marquee__item">Data Analytics</span><svg class="marquee__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.2 8.3L22 4.8l-4.6 7.2L24 15.6l-8.5.4L16 24l-4-7.4L8 24l.5-8-8.5-.4 6.6-3.6L2 4.8l7.8 3.5z"/></svg><span class="marquee__item is-serif">Engineering</span><svg class="marquee__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.2 8.3L22 4.8l-4.6 7.2L24 15.6l-8.5.4L16 24l-4-7.4L8 24l.5-8-8.5-.4 6.6-3.6L2 4.8l7.8 3.5z"/></svg><span class="marquee__item">Product Design</span><svg class="marquee__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.2 8.3L22 4.8l-4.6 7.2L24 15.6l-8.5.4L16 24l-4-7.4L8 24l.5-8-8.5-.4 6.6-3.6L2 4.8l7.8 3.5z"/></svg><span class="marquee__item is-serif">Programming</span><svg class="marquee__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.2 8.3L22 4.8l-4.6 7.2L24 15.6l-8.5.4L16 24l-4-7.4L8 24l.5-8-8.5-.4 6.6-3.6L2 4.8l7.8 3.5z"/></svg><span class="marquee__item">Research</span><svg class="marquee__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.2 8.3L22 4.8l-4.6 7.2L24 15.6l-8.5.4L16 24l-4-7.4L8 24l.5-8-8.5-.4 6.6-3.6L2 4.8l7.8 3.5z"/></svg><span class="marquee__item is-serif">designer × engineer × researcher</span><svg class="marquee__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.2 8.3L22 4.8l-4.6 7.2L24 15.6l-8.5.4L16 24l-4-7.4L8 24l.5-8-8.5-.4 6.6-3.6L2 4.8l7.8 3.5z"/></svg></div><div class="marquee__group"><span class="marquee__item">Data Analytics</span><svg class="marquee__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.2 8.3L22 4.8l-4.6 7.2L24 15.6l-8.5.4L16 24l-4-7.4L8 24l.5-8-8.5-.4 6.6-3.6L2 4.8l7.8 3.5z"/></svg><span class="marquee__item is-serif">Engineering</span><svg class="marquee__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.2 8.3L22 4.8l-4.6 7.2L24 15.6l-8.5.4L16 24l-4-7.4L8 24l.5-8-8.5-.4 6.6-3.6L2 4.8l7.8 3.5z"/></svg><span class="marquee__item">Product Design</span><svg class="marquee__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.2 8.3L22 4.8l-4.6 7.2L24 15.6l-8.5.4L16 24l-4-7.4L8 24l.5-8-8.5-.4 6.6-3.6L2 4.8l7.8 3.5z"/></svg><span class="marquee__item is-serif">Programming</span><svg class="marquee__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.2 8.3L22 4.8l-4.6 7.2L24 15.6l-8.5.4L16 24l-4-7.4L8 24l.5-8-8.5-.4 6.6-3.6L2 4.8l7.8 3.5z"/></svg><span class="marquee__item">Research</span><svg class="marquee__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.2 8.3L22 4.8l-4.6 7.2L24 15.6l-8.5.4L16 24l-4-7.4L8 24l.5-8-8.5-.4 6.6-3.6L2 4.8l7.8 3.5z"/></svg><span class="marquee__item is-serif">designer × engineer × researcher</span><svg class="marquee__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.2 8.3L22 4.8l-4.6 7.2L24 15.6l-8.5.4L16 24l-4-7.4L8 24l.5-8-8.5-.4 6.6-3.6L2 4.8l7.8 3.5z"/></svg></div></div></div>
+
+            <!-- What I do -->
+            <section class="section" id="services">
+                <div class="wrap">
+                    <div class="section-head">
+                        <span class="section-head__num">01 — what i do</span>
+                        <h2 class="section-title" data-split>What I do</h2>
+                        <p class="section-sub" data-reveal>Four disciplines, one habit: understand the problem, then build the thing.</p>
+                    </div>
+                    <div class="services">
+                <article class="service">
+                    <div class="service__top"><span class="service__num">01</span><svg class="service__glyph g-bars" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><rect x="8" y="34" width="9" height="24" rx="1.5"/><rect x="21" y="20" width="9" height="38" rx="1.5"/><rect x="34" y="28" width="9" height="30" rx="1.5"/><rect x="47" y="10" width="9" height="48" rx="1.5"/></svg></div>
                     <h3>Data Analytics</h3>
-                    <p>As a person with a keen interest in understanding and solving problems I come across, data analytics has always been an enjoyable process for me. I have worked with datasets from different fields and applied varied methods to derive insights and make recommendations. </p>
-                </div> <!-- / service -->
-                
-                <div class="service">
+                    <p>As a person with a keen interest in understanding and solving problems I come across, data analytics has always been an enjoyable process for me. I have worked with datasets from different fields and applied varied methods to derive insights and make recommendations.</p>
+                    <ul class="service__certs" aria-label="Related credentials"><li>Power BI</li><li>Mastering Data Analysis</li><li>Financial Analysis L3</li></ul>
+                </article>
+                <article class="service">
+                    <div class="service__top"><span class="service__num">02</span><svg class="service__glyph g-gears" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><g class="g-gear"><circle cx="25" cy="27" r="14" stroke-width="6" stroke-dasharray="4.4 3.6"/><circle cx="25" cy="27" r="9" stroke-width="1.5"/><circle cx="25" cy="27" r="2.5" fill="currentColor"/></g><g class="g-gear small"><circle cx="47" cy="46" r="8" stroke-width="5" stroke-dasharray="3.2 3"/><circle cx="47" cy="46" r="4.5" stroke-width="1.5"/></g></svg></div>
                     <h3>Engineering</h3>
-                    <p>During my university years, I studied electrical engineer (circuit board design and power systems). While working at a railway company, I picked up mechanical engineering. Both experiences allowed me the pleasure of applying what I learned to solve problems. </p>
-                </div> <!-- / service -->
-                
-                <div class="service">
+                    <p>During my university years, I studied electrical engineer (circuit board design and power systems). While working at a railway company, I picked up mechanical engineering. Both experiences allowed me the pleasure of applying what I learned to solve problems.</p>
+                    <ul class="service__certs" aria-label="Related credentials"><li>B.Eng (EE), First Class</li><li>PGDip Urban Railway Eng.</li><li>Lean Six Sigma</li></ul>
+                </article>
+                <article class="service">
+                    <div class="service__top"><span class="service__num">03</span><svg class="service__glyph g-curve" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path class="curve" d="M8 54 C 14 10, 46 8, 56 42" stroke-width="2.5" stroke-linecap="round"/><g class="handle"><line x1="8" y1="54" x2="14" y2="10" stroke-dasharray="2 3"/><rect x="11" y="7" width="6" height="6" fill="currentColor"/></g><g class="handle" style="animation-delay:.4s"><line x1="56" y1="42" x2="46" y2="8" stroke-dasharray="2 3"/><rect x="43" y="5" width="6" height="6" fill="currentColor"/></g><circle cx="8" cy="54" r="3" fill="currentColor"/><circle cx="56" cy="42" r="3" fill="currentColor"/></svg></div>
                     <h3>Product Design</h3>
                     <p>Product design was a compulsory minor at my university, I have had the privilege of working with different teams to deliver interesting products/installations.</p>
-                </div> <!-- / service -->
-
-                <div class="service">
+                    <ul class="service__certs" aria-label="Related credentials"><li>CSPO</li><li>PMP</li><li>CSM</li></ul>
+                </article>
+                <article class="service">
+                    <div class="service__top"><span class="service__num">04</span><svg class="service__glyph g-term" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="10" width="52" height="44" rx="5"/><path d="M6 20h52"/><circle cx="12" cy="15" r="1.3" fill="currentColor"/><circle cx="17" cy="15" r="1.3" fill="currentColor"/><path d="M15 30l7 6-7 6" stroke-width="2.4"/><path class="cur" d="M27 43h12" stroke-width="2.6"/></svg></div>
                     <h3>Programming</h3>
-                    <p>Programming has become a necessity to accomplish many basic tasks. My favourite application of programming is to automate tasks where automation is not immediately apparent. Python is my preferred language. I have also worked with SQL, Javascript, C++, MATLAB,  HTML and CSS.</p>
-                </div> <!-- / service -->
+                    <p>Programming has become a necessity to accomplish many basic tasks. My favourite application of programming is to automate tasks where automation is not immediately apparent. Python is my preferred language. I have also worked with SQL, Javascript, C++, MATLAB, HTML and CSS.</p>
+                    <ul class="service__certs" aria-label="Related credentials"><li>SQL (NICF)</li><li>ElasticSearch</li><li>Security+</li><li>A+ Cyber</li></ul>
+                </article>
+                    </div>
+                </div>
+            </section>
 
-            </div> <!-- / services -->
-            
-            <a href="#work" class="btn">My Work</a>
-        </section>
-        
-        
-        <!-- About me -->
-        <section class="about-me" id="about">
-           <h2 class="section__title section__title--about">Who I am</h2>
-           <p class="section__subtitle section__subtitle--about">Absorb, Apply, Advance</p>
-           
-           <div class="about-me__body">
-               <p>I was part of the Humanities Program and Captain of the Cross Country Team in Hwa Chong Institution. After graduating, I worked at the Ministry of Transport Futures Division for half a year, formulating drone regulations and introducing applications to the government sector. This was followed by 2 years in the military where I was commissioned as an officer (Lieutenant) and served in the Combat Service Support Headquarters as a manpower officer. After completing my National Service, I took up the Singapore Industries Full Term Scholarship and majored in Electrical Engineering, with a minor in Product Design, at the Singapore University of Technology and Design. During my studies, I had the privilege of completing an exchange program at the Massachusetts Institute of Technology. Upon graduating Summa Cum Laude, I served a 4-year bond at Singapore Mass Rapid Transit in maintenance, engineering and condition monitoring roles as a Senior Executive Engineer. While working at SMRT, I also completed a postgraduate diploma in Urban Railway Engineering with the University of Birmingham. After completing my bond, I worked as a Business Intelligence Analyst at Shopee covering multiple portfolios from Ads Analytics in the Marketing Solutions to Profit Optimization in Shopee Mall.</p>
-               <p>One of my more recent accomplishments was the completion of the Master of Science in Computer Science with a specialization in Data Science and Engineering at the Singapore Management University (2023). I am currently exploring the Cybersecurity realm through CompTIA's certifications and recently received my Sec+ Certificate (2025). In my free time, I program, run, drum and work on random projects for fun.</p>
-           </div>
-           
-           <img src="img/joo-02.jpg" alt="Kyrgyzstan Oasis" class="about-me__img">
-        </section>
-        
-        <!-- My Work -->
-        <section class="my-work" id="work">
-            <h2 class="section__title section__title--work">My work</h2>
-            <p class="section__subtitle section__subtitle--work">A selection from my range of works</p>
-            
-            <div class="portfolio">
+            <!-- Research -->
+            <section class="section" id="research" style="padding-top:0">
+                <div class="wrap">
+                    <div class="section-head">
+                        <span class="section-head__num">02 — research</span>
+                        <h2 class="section-title" data-split>Research</h2>
+                        <p class="section-sub" data-reveal>Published work, grounded in real operations.</p>
+                    </div>
+                    <article class="paper gridpaper" data-reveal>
+                        <div class="paper__main">
+                            <div class="paper__badges"><span class="badge badge--accent">IEEE ICDM 2026</span><span class="badge">Accepted</span><span class="badge badge--ghost">arXiv 2609.13840</span></div>
+                            <h3 class="paper__title">Accuracy Is Not Service</h3>
+                            <p class="paper__subtitle">A Decision-Aware Benchmark for Intermittent-Demand Forecasting</p>
+                            <p class="paper__authors"><b>Joo Ern Chin</b>, Shih-Fen Cheng, Aldy Gunawan</p>
+                            <div class="paper__body">
+                                <p>In spare-parts logistics, operators are paid on order-level service, whether a customer's complete order can be filled, yet forecasting models are usually picked on line-level accuracy. We benchmarked 38 forecasting methods, from classical and intermittent-demand models to deep learning and pretrained foundation models, on an industrial panel from a live contract plus two public datasets.</p>
+                                <p>Across 20,330 real multi-item orders, the accuracy ranking and the service ranking point in opposite directions. Service follows the direction of cumulative forecast bias far more than point accuracy, and a training-free correction to Chronos-2's instance normalisation lifts per-material fill from 77.5% to 92.0%.</p>
+                            </div>
+                            <div class="paper__links">
+                                <a class="btn btn--accent" href="https://arxiv.org/abs/2609.13840" target="_blank" rel="noopener">Read the paper <span class="arrow">↗</span></a>
+                                <a class="btn" href="https://github.com/sfcheng-research/icdm-2026-reproduction" target="_blank" rel="noopener">Code &amp; benchmark <span class="arrow">↗</span></a>
+                            </div>
+                        </div>
+                        <div class="paper__side">
+                            <div class="stats">
+                                <div class="stat"><div class="stat__n is-countable" data-to="38">0</div><div class="stat__l">forecasting methods benchmarked</div></div>
+                                <div class="stat"><div class="stat__n is-countable" data-to="20330">0</div><div class="stat__l">real multi-item orders</div></div>
+                                <div class="stat"><div class="stat__n is-countable" data-to="0.555" data-prefix="−">0</div><div class="stat__l">correlation between accuracy rank and service rank</div></div>
+                                <div class="stat"><div class="stat__n is-countable" data-to="3">0</div><div class="stat__l">datasets: one industrial, two public</div></div>
+                            </div>
+                            <div class="fill">
+                                <div class="fill__group">
+                                    <div class="fill__h"><span>per-material fill · Chronos-2</span></div>
+                                    <div class="fill__row"><span>as-is</span><div class="fill__bar"><i style="--w:77.5%">77.5%</i><span class="fill__target"></span></div></div>
+                                    <div class="fill__row"><span>corrected</span><div class="fill__bar"><i class="is-after" style="--w:92%">92.0%</i><span class="fill__target" style="opacity:0"></span></div></div>
+                                </div>
+                                <div class="fill__group">
+                                    <div class="fill__h"><span>complete-order fill</span><span></span></div>
+                                    <div class="fill__row"><span>as-is</span><div class="fill__bar"><i style="--w:54%">54%</i></div></div>
+                                    <div class="fill__row"><span>corrected</span><div class="fill__bar"><i class="is-after" style="--w:63%">63%</i></div></div>
+                                </div>
+                                <p class="fill__caption">At a 90% service target. Source: arXiv:2609.13840.</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
 
-                <!-- Portfolio item 01 -->
-                <a href="student_score.html" class="portfolio__item">
-                    <img src="img/student_score/main_pic.JPG" alt="" class="portfolio__img">
+            <!-- My work -->
+            <section class="section" id="work" style="padding-top:0">
+                <div class="wrap">
+                    <div class="section-head">
+                        <span class="section-head__num">03 — work</span>
+                        <h2 class="section-title" data-split>My work</h2>
+                        <p class="section-sub" data-reveal>A selection from my range of works</p>
+                    </div>
+                    <div class="filters" role="group" aria-label="Filter projects">
+                <button class="filter" type="button" data-filter="all" aria-pressed="true">All<sup>23</sup></button>
+                <button class="filter" type="button" data-filter="ai" aria-pressed="false">AI &amp; ML<sup>9</sup></button>
+                <button class="filter" type="button" data-filter="data" aria-pressed="false">Data<sup>8</sup></button>
+                <button class="filter" type="button" data-filter="eng" aria-pressed="false">Engineering<sup>6</sup></button>
+                <button class="filter" type="button" data-filter="design" aria-pressed="false">Design<sup>6</sup></button>
+                <button class="filter" type="button" data-filter="code" aria-pressed="false">Code<sup>6</sup></button>
+                    </div>
+                    <div class="works">
+                <a class="work" href="document_comparison.html" data-cats="ai code" data-cursor="view">
+                    <div class="work__poster">
+                        <img src="img/document_comparison/main_pic.jpg" alt="LLM-Powered Document Comparison" loading="lazy" decoding="async" width="613" height="715" style="view-transition-name: poster-document_comparison">
+                        <span class="work__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                    </div>
+                    <div class="work__meta">
+                        <div class="work__row"><span>01</span><span>AI &amp; ML · Code</span></div>
+                        <p class="work__kicker">LLM-Powered</p>
+                        <h3 class="work__title"><span>Document Comparison</span></h3>
+                        <p class="work__sub">Intelligent Document Analysis Using Multi-Agent Systems</p>
+                    </div>
                 </a>
-
-
-                <!-- Portfolio item 02 -->
-                <a href="covid_19_travel.html" class="portfolio__item">
-                    <img src="img/covid19_travel_patterns/main_pic.JPG" alt="" class="portfolio__img">
+                <a class="work" href="meeting_analyzer.html" data-cats="ai code" data-cursor="view">
+                    <div class="work__poster">
+                        <img src="img/meeting_analyzer/main_pic.jpg" alt="The Meeting Analyzer" loading="lazy" decoding="async" width="541" height="763" style="view-transition-name: poster-meeting_analyzer">
+                        <span class="work__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                    </div>
+                    <div class="work__meta">
+                        <div class="work__row"><span>02</span><span>AI &amp; ML · Code</span></div>
+                        <p class="work__kicker">The</p>
+                        <h3 class="work__title"><span>Meeting Analyzer</span></h3>
+                        <p class="work__sub">Intelligent Meeting Analysis with Context-Aware Understanding</p>
+                    </div>
                 </a>
-
-                <!-- Portfolio item 03 -->
-                <a href="showerthoughts.html" class="portfolio__item">
-                    <img src="img/showerthoughts/main_pic.JPG" alt="" class="portfolio__img">
+                <a class="work" href="project_ah.html" data-cats="ai design" data-cursor="view">
+                    <div class="work__poster">
+                        <img src="img/project_ah/card.jpg" alt="Project AH (Artificial Human)" loading="lazy" decoding="async" width="588" height="800" style="view-transition-name: poster-project_ah">
+                        <span class="work__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                    </div>
+                    <div class="work__meta">
+                        <div class="work__row"><span>03</span><span>AI &amp; ML · Design</span></div>
+                        <p class="work__kicker">Project</p>
+                        <h3 class="work__title"><span>AH (Artificial Human)</span></h3>
+                        <p class="work__sub">A personalized AI companion with memory and emotions</p>
+                    </div>
                 </a>
-
-                <!-- Portfolio item 04 -->
-                <a href="laser_track_trolley.html" class="portfolio__item">
-                    <img src="img/laser_track_trolley/main_pic.JPG" alt="" class="portfolio__img">
+                <a class="work" href="image_segmentation.html" data-cats="ai" data-cursor="view">
+                    <div class="work__poster">
+                        <img src="img/multiclass_image_segmentation/main_pic.jpg" alt="Multiclass Image Segmentation Vision Transformer Models" loading="lazy" decoding="async" width="550" height="705" style="view-transition-name: poster-image_segmentation">
+                        <span class="work__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                    </div>
+                    <div class="work__meta">
+                        <div class="work__row"><span>04</span><span>AI &amp; ML</span></div>
+                        <p class="work__kicker">Multiclass Image Segmentation</p>
+                        <h3 class="work__title"><span>Vision Transformer Models</span></h3>
+                        <p class="work__sub">Image Segmentation | Class Activation Maps | ViTs</p>
+                    </div>
                 </a>
-
-                <!-- Portfolio item 05 -->
-                <a href="flower_classification.html" class="portfolio__item">
-                    <img src="img/flower_classification/main_pic.JPG" alt="" class="portfolio__img">
+                <a class="work" href="android_app_machine_learning.html" data-cats="ai eng" data-cursor="view">
+                    <div class="work__poster">
+                        <img src="img/machine_learning_voice_gesture_recog/main_pic.jpg" alt="Voice &amp; Gesture Recognition Android App ML Models" loading="lazy" decoding="async" width="526" height="731" style="view-transition-name: poster-android_app_machine_learning">
+                        <span class="work__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                    </div>
+                    <div class="work__meta">
+                        <div class="work__row"><span>05</span><span>AI &amp; ML · Engineering</span></div>
+                        <p class="work__kicker">Voice &amp; Gesture Recognition</p>
+                        <h3 class="work__title"><span>Android App ML Models</span></h3>
+                        <p class="work__sub">Mobile Systems | Machine Learning | Android App | CNN | Spectrograms</p>
+                    </div>
                 </a>
-
-                <!-- Portfolio item 06 -->
-                <a href="sudoku_solver.html" class="portfolio__item">
-                    <img src="img/sudoku_solver/main_pic.JPG" alt="" class="portfolio__img">
+                <a class="work" href="transformers_sentence_relationships.html" data-cats="ai data" data-cursor="view">
+                    <div class="work__poster">
+                        <img src="img/machine_learning_nlp/main_pic.JPG" alt="Claim-Evidence Relationships Transformers for NLP" loading="lazy" decoding="async" width="496" height="686" style="view-transition-name: poster-transformers_sentence_relationships">
+                        <span class="work__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                    </div>
+                    <div class="work__meta">
+                        <div class="work__row"><span>06</span><span>AI &amp; ML · Data</span></div>
+                        <p class="work__kicker">Claim-Evidence Relationships</p>
+                        <h3 class="work__title"><span>Transformers for NLP</span></h3>
+                        <p class="work__sub">Data Analytics | Machine Learning | Classification | ROBERTA | Ensembles</p>
+                    </div>
                 </a>
-
-                <!-- Portfolio item 07 -->
-                <a href="tess_of_time.html" class="portfolio__item">
-                    <img src="img/tess_of_time/main_pic.JPG" alt="" class="portfolio__img">
+                <a class="work" href="data_decryption.html" data-cats="code" data-cursor="view">
+                    <div class="work__poster">
+                        <img src="img/data_decryption/main_pic.JPG" alt="Data Decryption Multiprocessing Byte Reading" loading="lazy" decoding="async" width="444" height="592" style="view-transition-name: poster-data_decryption">
+                        <span class="work__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                    </div>
+                    <div class="work__meta">
+                        <div class="work__row"><span>07</span><span>Code</span></div>
+                        <p class="work__kicker">Data Decryption</p>
+                        <h3 class="work__title"><span>Multiprocessing Byte Reading</span></h3>
+                        <p class="work__sub">Unpacking a byte stream using ProcessPoolExecutor and struct unpack</p>
+                    </div>
                 </a>
-
-                <!-- Portfolio item 08 -->
-                <a href="algo_trade.html" class="portfolio__item">
-                    <img src="img/algo_trade/main_pic.JPG" alt="" class="portfolio__img">
+                <a class="work" href="predictive_maint_lrt.html" data-cats="eng data" data-cursor="view">
+                    <div class="work__poster">
+                        <img src="img/condition_based_maint_bplrt/main_pic.JPG" alt="Condition Based Monitoring Burning Motors" loading="lazy" decoding="async" width="462" height="674" style="view-transition-name: poster-predictive_maint_lrt">
+                        <span class="work__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                    </div>
+                    <div class="work__meta">
+                        <div class="work__row"><span>08</span><span>Engineering · Data</span></div>
+                        <p class="work__kicker">Condition Based Monitoring</p>
+                        <h3 class="work__title"><span>Burning Motors</span></h3>
+                        <p class="work__sub">Feature Engineering | Thresholding Setting | Condition Quantification</p>
+                    </div>
                 </a>
-
-                <!-- Portfolio item 09 -->
-                <a href="boat_building.html" class="portfolio__item">
-                    <img src="img/boat_building/main_pic2.JPG" alt="" class="portfolio__img">
+                <a class="work" href="crypto_trading_stats.html" data-cats="data" data-cursor="view">
+                    <div class="work__poster">
+                        <img src="img/crypto_trading/main_pic.JPG" alt="Stats-Based Crypto-Trading Time Series Models (ADL)" loading="lazy" decoding="async" width="499" height="670" style="view-transition-name: poster-crypto_trading_stats">
+                        <span class="work__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                    </div>
+                    <div class="work__meta">
+                        <div class="work__row"><span>09</span><span>Data</span></div>
+                        <p class="work__kicker">Stats-Based Crypto-Trading</p>
+                        <h3 class="work__title"><span>Time Series Models (ADL)</span></h3>
+                        <p class="work__sub">Statistics | Autoregressive Distributed Lag Model | Trading Strategies | Backtesting</p>
+                    </div>
                 </a>
-
-                <!-- Portfolio item 10 -->
-                <a href="whatsapp_bot.html" class="portfolio__item">
-                    <img src="img/whatsapp_weatherbot/main_pic.JPG" alt="" class="portfolio__img">
+                <a class="work" href="predictive_maint_3r.html" data-cats="eng data" data-cursor="view">
+                    <div class="work__poster">
+                        <img src="img/preventive_maint_3r/main_pic.JPG" alt="Predictive Maintenance Railway Power Rail" loading="lazy" decoding="async" width="560" height="664" style="view-transition-name: poster-predictive_maint_3r">
+                        <span class="work__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                    </div>
+                    <div class="work__meta">
+                        <div class="work__row"><span>10</span><span>Engineering · Data</span></div>
+                        <p class="work__kicker">Predictive Maintenance</p>
+                        <h3 class="work__title"><span>Railway Power Rail</span></h3>
+                        <p class="work__sub">Data Processing | Remapping | Classification | PCA | Isolation Forest</p>
+                    </div>
                 </a>
-
-                <!-- Portfolio item 11 -->
-                <a href="thales_arduino.html" class="portfolio__item">
-                    <img src="img/thales_arduino/main_pic.JPG" alt="" class="portfolio__img">
+                <a class="work" href="blender_archive.html" data-cats="design" data-cursor="view">
+                    <div class="work__poster">
+                        <img src="img/blender_archive/main_pic.JPG" alt="Digital Artwork Blender Adventures" loading="lazy" decoding="async" width="521" height="733" style="view-transition-name: poster-blender_archive">
+                        <span class="work__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                    </div>
+                    <div class="work__meta">
+                        <div class="work__row"><span>11</span><span>Design</span></div>
+                        <p class="work__kicker">Digital Artwork</p>
+                        <h3 class="work__title"><span>Blender Adventures</span></h3>
+                        <p class="work__sub">Experiments and commissioned work done with Blender</p>
+                    </div>
                 </a>
-
-                <!-- Portfolio item 12 -->
-                <a href="student_score 2.html" class="portfolio__item">
-                    <img src="img/student_score2/main_pic.JPG" alt="" class="portfolio__img">
+                <a class="work" href="student_score%202.html" data-cats="ai data" data-cursor="view">
+                    <div class="work__poster">
+                        <img src="img/student_score2/main_pic.JPG" alt="Student Score Prediction Machine Learning" loading="lazy" decoding="async" width="529" height="731" style="view-transition-name: poster-student_score_2">
+                        <span class="work__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                    </div>
+                    <div class="work__meta">
+                        <div class="work__row"><span>12</span><span>AI &amp; ML · Data</span></div>
+                        <p class="work__kicker">Student Score Prediction</p>
+                        <h3 class="work__title"><span>Machine Learning</span></h3>
+                        <p class="work__sub">XGBoost | GridSearchCV</p>
+                    </div>
                 </a>
-
-                <!-- Portfolio item 13 -->
-                <a href="blender_archive.html" class="portfolio__item">
-                    <img src="img/blender_archive/main_pic.JPG" alt="" class="portfolio__img">
+                <a class="work" href="thales_arduino.html" data-cats="eng design" data-cursor="view">
+                    <div class="work__poster">
+                        <img src="img/thales_arduino/main_pic.JPG" alt="Thales Project Arduino Project Third Eye" loading="lazy" decoding="async" width="560" height="732" style="view-transition-name: poster-thales_arduino">
+                        <span class="work__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="work__award">★ National Champions · Thales 2018</span>
+                    </div>
+                    <div class="work__meta">
+                        <div class="work__row"><span>13</span><span>Engineering · Design</span></div>
+                        <p class="work__kicker">Thales Project Arduino</p>
+                        <h3 class="work__title"><span>Project Third Eye</span></h3>
+                        <p class="work__sub">3D Printing | Transparent Display | Audiovisuals + GPS</p>
+                    </div>
                 </a>
-
-                <!-- Portfolio item 14 -->
-                <a href="predictive_maint_3r.html" class="portfolio__item">
-                    <img src="img/preventive_maint_3r/main_pic.JPG" alt="" class="portfolio__img">
+                <a class="work" href="whatsapp_bot.html" data-cats="code" data-cursor="view">
+                    <div class="work__poster">
+                        <img src="img/whatsapp_weatherbot/main_pic.JPG" alt="The WhatsApp Weather Bot" loading="lazy" decoding="async" width="383" height="531" style="view-transition-name: poster-whatsapp_bot">
+                        <span class="work__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                    </div>
+                    <div class="work__meta">
+                        <div class="work__row"><span>14</span><span>Code</span></div>
+                        <p class="work__kicker">The WhatsApp</p>
+                        <h3 class="work__title"><span>Weather Bot</span></h3>
+                        <p class="work__sub">Weather forecasts made with love</p>
+                    </div>
                 </a>
-
-                <!-- Portfolio item 15 -->
-                <a href="crypto_trading_stats.html" class="portfolio__item">
-                    <img src="img/crypto_trading/main_pic.JPG" alt="" class="portfolio__img">
+                <a class="work" href="boat_building.html" data-cats="design eng" data-cursor="view">
+                    <div class="work__poster">
+                        <img src="img/boat_building/main_pic2.JPG" alt="Boston MIT Boat Building" loading="lazy" decoding="async" width="336" height="475" style="view-transition-name: poster-boat_building">
+                        <span class="work__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                    </div>
+                    <div class="work__meta">
+                        <div class="work__row"><span>15</span><span>Design · Engineering</span></div>
+                        <p class="work__kicker">Boston MIT</p>
+                        <h3 class="work__title"><span>Boat Building</span></h3>
+                        <p class="work__sub">Outboard | Electric | 4-Seater</p>
+                    </div>
                 </a>
-
-                <!-- Portfolio item 16 -->
-                <a href="predictive_maint_lrt.html" class="portfolio__item">
-                    <img src="img/condition_based_maint_bplrt/main_pic.JPG" alt="" class="portfolio__img">
+                <a class="work" href="algo_trade.html" data-cats="data code" data-cursor="view">
+                    <div class="work__poster">
+                        <img src="img/algo_trade/main_pic.JPG" alt="Algogene Competition Algorithmic Trading" loading="lazy" decoding="async" width="533" height="734" style="view-transition-name: poster-algo_trade">
+                        <span class="work__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="work__award">★ 1st place · Algo Trading Challenge 2021</span>
+                    </div>
+                    <div class="work__meta">
+                        <div class="work__row"><span>16</span><span>Data · Code</span></div>
+                        <p class="work__kicker">Algogene Competition</p>
+                        <h3 class="work__title"><span>Algorithmic Trading</span></h3>
+                        <p class="work__sub">Deployed trading algorithm based on RSI, MACD and RSP</p>
+                    </div>
                 </a>
-
-                <!-- Portfolio item 17 -->
-                <a href="data_decryption.html" class="portfolio__item">
-                    <img src="img/data_decryption/main_pic.JPG" alt="" class="portfolio__img">
+                <a class="work" href="tess_of_time.html" data-cats="design" data-cursor="view">
+                    <div class="work__poster">
+                        <img src="img/tess_of_time/main_pic.JPG" alt="LiteWerkz Presents Tessellations of Time" loading="lazy" decoding="async" width="393" height="498" style="view-transition-name: poster-tess_of_time">
+                        <span class="work__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                    </div>
+                    <div class="work__meta">
+                        <div class="work__row"><span>17</span><span>Design</span></div>
+                        <p class="work__kicker">LiteWerkz Presents</p>
+                        <h3 class="work__title"><span>Tessellations of Time</span></h3>
+                        <p class="work__sub">An immersive irridiscent light installation</p>
+                    </div>
                 </a>
-
-                <!-- Portfolio item 18 -->
-                <a href="transformers_sentence_relationships.html" class="portfolio__item">
-                    <img src="img/machine_learning_nlp/main_pic.JPG" alt="" class="portfolio__img">
+                <a class="work" href="sudoku_solver.html" data-cats="ai code" data-cursor="view">
+                    <div class="work__poster">
+                        <img src="img/sudoku_solver/main_pic.JPG" alt="Reading and Solving Sudoku" loading="lazy" decoding="async" width="442" height="570" style="view-transition-name: poster-sudoku_solver">
+                        <span class="work__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                    </div>
+                    <div class="work__meta">
+                        <div class="work__row"><span>18</span><span>AI &amp; ML · Code</span></div>
+                        <p class="work__kicker">Reading and Solving</p>
+                        <h3 class="work__title"><span>Sudoku</span></h3>
+                        <p class="work__sub">Computer Vision | Logic | Backtracking</p>
+                    </div>
                 </a>
-
-                <!-- Portfolio item 19 -->
-                <a href="android_app_machine_learning.html" class="portfolio__item">
-                    <img src="img/machine_learning_voice_gesture_recog/main_pic.jpg" alt="" class="portfolio__img">
+                <a class="work" href="flower_classification.html" data-cats="ai" data-cursor="view">
+                    <div class="work__poster">
+                        <img src="img/flower_classification/main_pic.JPG" alt="Flower Classification Computer Vision" loading="lazy" decoding="async" width="437" height="569" style="view-transition-name: poster-flower_classification">
+                        <span class="work__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                    </div>
+                    <div class="work__meta">
+                        <div class="work__row"><span>19</span><span>AI &amp; ML</span></div>
+                        <p class="work__kicker">Flower Classification</p>
+                        <h3 class="work__title"><span>Computer Vision</span></h3>
+                        <p class="work__sub">Pre-trained Models | Augmentations | Ensembling</p>
+                    </div>
                 </a>
-
-                <!-- Portfolio item 20 -->
-                <a href="image_segmentation.html" class="portfolio__item">
-                    <img src="img/multiclass_image_segmentation/main_pic.jpg" alt="" class="portfolio__img">
+                <a class="work" href="laser_track_trolley.html" data-cats="eng" data-cursor="view">
+                    <div class="work__poster">
+                        <img src="img/laser_track_trolley/main_pic.JPG" alt="Orca Systems Laser Track Trolley" loading="lazy" decoding="async" width="506" height="718" style="view-transition-name: poster-laser_track_trolley">
+                        <span class="work__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="work__award">★ 2nd place · SUTD Capstone 2018</span>
+                    </div>
+                    <div class="work__meta">
+                        <div class="work__row"><span>20</span><span>Engineering</span></div>
+                        <p class="work__kicker">Orca Systems</p>
+                        <h3 class="work__title"><span>Laser Track Trolley</span></h3>
+                        <p class="work__sub">A railway data measuring and mapping system</p>
+                    </div>
                 </a>
-
-                <!-- Portfolio item 21 -->
-                <a href="project_ah.html" class="portfolio__item">
-                    <img src="img/project_ah/main_pic.png" alt="" class="portfolio__img">
+                <a class="work" href="showerthoughts.html" data-cats="design" data-cursor="view">
+                    <div class="work__poster">
+                        <img src="img/showerthoughts/main_pic.JPG" alt="LiteWerkz Presents #showerthoughts" loading="lazy" decoding="async" width="543" height="745" style="view-transition-name: poster-showerthoughts">
+                        <span class="work__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                    </div>
+                    <div class="work__meta">
+                        <div class="work__row"><span>21</span><span>Design</span></div>
+                        <p class="work__kicker">LiteWerkz Presents</p>
+                        <h3 class="work__title"><span>#showerthoughts</span></h3>
+                        <p class="work__sub">An immersive irridiscent light installation</p>
+                    </div>
                 </a>
-
-                <!-- Portfolio item 22 -->
-                <a href="meeting_analyzer.html" class="portfolio__item">
-                    <img src="img/meeting_analyzer/main_pic.jpg" alt="" class="portfolio__img">
+                <a class="work" href="covid_19_travel.html" data-cats="data" data-cursor="view">
+                    <div class="work__poster">
+                        <img src="img/covid19_travel_patterns/main_pic.JPG" alt="COVID-19 Travel Pattern Analysis" loading="lazy" decoding="async" width="508" height="719" style="view-transition-name: poster-covid_19_travel">
+                        <span class="work__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                    </div>
+                    <div class="work__meta">
+                        <div class="work__row"><span>22</span><span>Data</span></div>
+                        <p class="work__kicker">COVID-19</p>
+                        <h3 class="work__title"><span>Travel Pattern Analysis</span></h3>
+                        <p class="work__sub">Analyzing railway passenger movement during COVID-19</p>
+                    </div>
                 </a>
-
-                <!-- Portfolio item 23 -->
-                <a href="document_comparison.html" class="portfolio__item">
-                    <img src="img/document_comparison/main_pic.jpg" alt="" class="portfolio__img">
+                <a class="work" href="student_score.html" data-cats="data" data-cursor="view">
+                    <div class="work__poster">
+                        <img src="img/student_score/main_pic.JPG" alt="Student Score Prediction Machine Learning" loading="lazy" decoding="async" width="521" height="729" style="view-transition-name: poster-student_score">
+                        <span class="work__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                    </div>
+                    <div class="work__meta">
+                        <div class="work__row"><span>23</span><span>Data</span></div>
+                        <p class="work__kicker">Student Score Prediction</p>
+                        <h3 class="work__title"><span>Machine Learning</span></h3>
+                        <p class="work__sub">EDA | Correlation | PCA | Feature Engineering | XGBoost</p>
+                    </div>
                 </a>
+                    </div>
+                </div>
+            </section>
 
+            <!-- About me -->
+            <section class="section" id="about" style="padding-top:0">
+                <div class="wrap">
+                    <div class="section-head">
+                        <span class="section-head__num">04 — about</span>
+                        <h2 class="section-title" data-split>Who I am</h2>
+                    </div>
+                    <div class="about">
+                        <div>
+                            <p class="about__motto" data-reveal><span class="hl">Absorb, Apply, Advance</span></p>
+                            <div class="about__body" data-reveal>
+                                <p>I was part of the Humanities Program and Captain of the Cross Country Team in Hwa Chong Institution. After graduating, I worked at the Ministry of Transport Futures Division for half a year, formulating drone regulations and introducing applications to the government sector. This was followed by 2 years in the military where I was commissioned as an officer (Lieutenant) and served in the Combat Service Support Headquarters as a manpower officer. After completing my National Service, I took up the Singapore Industries Full Term Scholarship and majored in Electrical Engineering, with a minor in Product Design, at the Singapore University of Technology and Design. During my studies, I had the privilege of completing an exchange program at the Massachusetts Institute of Technology. Upon graduating Summa Cum Laude, I served a 4-year bond at Singapore Mass Rapid Transit in maintenance, engineering and condition monitoring roles as a Senior Executive Engineer. While working at SMRT, I also completed a postgraduate diploma in Urban Railway Engineering with the University of Birmingham. After completing my bond, I worked as a Business Intelligence Analyst at Shopee covering multiple portfolios from Ads Analytics in the Marketing Solutions to Profit Optimization in Shopee Mall.</p>
+                                <p>In 2024, I joined ST Logistics to lead Analytics &amp; Artificial Intelligence. As lead of the company's AI Transformation Committee, I worked with the CEO, COO, CTO and vertical heads to find where AI could make a real difference, then built and deployed secure AI solutions across logistics, finance, legal and operations: the eMart and HLS Courier chatbots for 24/7 customer service with order tracking, IPOS for inventory optimisation, HIPPOS for hospital inventory forecasting, intelligent document processing with OCR and LLMs, <a href="document_comparison.html">LLM-powered document comparison</a> and knowledge retrieval, and the <a href="meeting_analyzer.html">Meeting Analyzer</a>. With the Strategy &amp; Transformation team, I also ran events and courses to help colleagues across the business adopt these tools.</p>
+                                <p>One of my more recent accomplishments was the completion of the Master of Science in Computer Science with a specialization in Data Science and Engineering at the Singapore Management University (2023). I am currently exploring the Cybersecurity realm through CompTIA's certifications and recently received my Sec+ Certificate (2025). In my free time, I program, run, drum and work on random projects for fun.</p>
+                                <p>These days, I am a Founding AI Engineer in Visa's Asia Pacific Digital Sales team, developing intelligent systems and AI-driven solutions for commercial decision-making. Alongside work, I am pursuing an Engineering Doctorate at SMU, and my first paper from it, <a href="#research">Accuracy Is Not Service</a>, was accepted at IEEE ICDM 2026.</p>
+                            </div>
+                            <div class="giving" data-reveal>
+                                <h3 class="creds__h">Giving back</h3>
+                                <div class="award-row"><span class="award-row__y">2021 →</span><span><span class="award-row__t">Volunteer tutor — Chinese Development Assistance Council (CDAC)</span><span class="award-row__i">Tanjong Katong and Tampines · teaching English and Science to underserved students</span></span></div>
+                                <div class="award-row"><span class="award-row__y">2026</span><span><span class="award-row__t">Mentor — SUTD Forerunners Program</span><span class="award-row__i">Mentoring SUTD students, February to September 2026</span></span></div>
+                                <div class="award-row"><span class="award-row__y">2025</span><span><span class="award-row__t">Alumni Mentor — SMU Odyssey</span><span class="award-row__i">Singapore Management University</span></span></div>
+                            </div>
+                        </div>
+                        <aside class="about__aside" data-reveal style="--d:.15s">
+                            <div class="about__photo"><img src="img/joo-02.jpg" alt="Kyrgyzstan Oasis" loading="lazy" width="1536" height="1536" data-parallax="40"></div>
+                            <div class="about__cap"><span>Kyrgyzstan</span><span>mountaineering, ice-climbing</span></div>
+                        </aside>
+                    </div>
+                    <div class="timeline">
+                        <p class="timeline__h">the path so far ↓</p>
+                        <ol>
+                        <li class="tl"><span class="tl__when">School</span><div class="tl__what"><h4>Hwa Chong Institution</h4><p>Humanities Program · Captain of the Cross Country Team</p></div></li>
+                        <li class="tl"><span class="tl__when">Government</span><div class="tl__what"><h4>Ministry of Transport — Futures Division</h4><p>Formulating drone regulations and introducing applications to the government sector · Minister&#x27;s Innovation Award 2016 (Distinguished Award)</p></div></li>
+                        <li class="tl"><span class="tl__when">Army</span><div class="tl__what"><h4>Singapore Armed Forces</h4><p>Commissioned Lieutenant · Manpower officer, Combat Service Support HQ</p></div></li>
+                        <li class="tl"><span class="tl__when">2015 – 2018</span><div class="tl__what"><h4>Singapore University of Technology and Design</h4><p>B.Eng Electrical Engineering, minor in Product Design · First Class Honours, Summa Cum Laude · Singapore Industry Scholar</p></div></li>
+                        <li class="tl"><span class="tl__when">2016</span><div class="tl__what"><h4>Massachusetts Institute of Technology</h4><p>Exchange, Global Leadership Programme · built a four-seat electric boat</p></div></li>
+                        <li class="tl"><span class="tl__when">2018</span><div class="tl__what"><h4>Capstone &amp; Thales Arduino Project</h4><p>2nd place, SUTD Capstone (ORCA laser track trolley) · National Champions, Thales Arduino Project</p></div></li>
+                        <li class="tl"><span class="tl__when">2018 – 2022</span><div class="tl__what"><h4>SMRT</h4><p>Executive Engineer, then Senior Executive (Data Analyst) · Best Kaizen Award 2021 · PGDip Urban Railway Engineering, University of Birmingham</p></div></li>
+                        <li class="tl"><span class="tl__when">2020</span><div class="tl__what"><h4>PMP · CSPO · CSM</h4><p>Project Management Professional, Certified Scrum Product Owner and ScrumMaster · Lean Six Sigma White Belt</p></div></li>
+                        <li class="tl"><span class="tl__when">2021 →</span><div class="tl__what"><h4>Chinese Development Assistance Council (CDAC)</h4><p>Volunteer tutor at Tanjong Katong and Tampines, teaching English and Science to underserved students</p></div></li>
+                        <li class="tl"><span class="tl__when">2021 – 2023</span><div class="tl__what"><h4>Singapore Management University</h4><p>MSc in Computing, Data Science and Engineering track · Summa Cum Laude, conferred June 2023 · Merit Award · 1st place, Singapore Algo Trading Challenge 2021</p></div></li>
+                        <li class="tl"><span class="tl__when">2022 – 2024</span><div class="tl__what"><h4>Shopee</h4><p>Senior Business Intelligence Analyst — Mall BD, Marketing and Marketing Solutions</p></div></li>
+                        <li class="tl"><span class="tl__when">2024</span><div class="tl__what"><h4>Singapore Armed Forces — Battalion 2IC</h4><p>Promoted after completing the Unit Logistics Officers&#x27; Course (ULOC)</p></div></li>
+                        <li class="tl"><span class="tl__when">2024 – 2026</span><div class="tl__what"><h4>ST Logistics</h4><p>Lead, Analytics &amp; Artificial Intelligence · Lead of the AI Transformation Committee</p></div></li>
+                        <li class="tl"><span class="tl__when">2025</span><div class="tl__what"><h4>CompTIA Security+</h4><p>After CompTIA A+ Cyber in 2024</p></div></li>
+                        <li class="tl"><span class="tl__when">2025</span><div class="tl__what"><h4>SMU Odyssey</h4><p>Alumni mentor</p></div></li>
+                        <li class="tl"><span class="tl__when">2025 →</span><div class="tl__what"><h4>SMU Engineering Doctorate</h4><p>Part-time EngD in Computer Science</p></div></li>
+                        <li class="tl"><span class="tl__when">2026</span><div class="tl__what"><h4>CAIGP · IEEE ICDM 2026</h4><p>Certified AI Governance Professional · first paper, Accuracy Is Not Service</p></div></li>
+                        <li class="tl"><span class="tl__when">2026</span><div class="tl__what"><h4>SUTD Forerunners Program</h4><p>Mentor, February to September 2026</p></div></li>
+                        <li class="tl tl--now"><span class="tl__when">Now</span><div class="tl__what"><h4>Visa</h4><p>Founding AI Engineer, Asia Pacific Digital Sales</p></div></li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Credentials -->
+            <section class="section" id="credentials" style="padding-top:0">
+                <div class="wrap">
+                    <div class="section-head">
+                        <span class="section-head__num">05 — credentials</span>
+                        <h2 class="section-title" data-split>Certified &amp; awarded</h2>
+                        <p class="section-sub" data-reveal>Absorb, apply, advance — with receipts.</p>
+                    </div>
+                    <div class="seals">
+                        <div class="seal" data-reveal="scale" style="--d:0.00s">
+                            <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="seal0" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#seal0" textLength="500" lengthAdjust="spacing">PROJECT MANAGEMENT PROFESSIONAL • PMI · 2020 • </textPath></text></svg>
+                            <div class="seal__core"><span class="seal__acr">PMP</span><span class="seal__meta">PMI · 2020</span></div>
+                        </div>
+                        <div class="seal" data-reveal="scale" style="--d:0.07s">
+                            <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="seal1" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#seal1" textLength="500" lengthAdjust="spacing">CERTIFIED SCRUM PRODUCT OWNER • SCRUM ALLIANCE · 2020 • </textPath></text></svg>
+                            <div class="seal__core"><span class="seal__acr">CSPO</span><span class="seal__meta">Scrum Alliance · 2020</span></div>
+                        </div>
+                        <div class="seal" data-reveal="scale" style="--d:0.14s">
+                            <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="seal2" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#seal2" textLength="500" lengthAdjust="spacing">CERTIFIED SCRUMMASTER • SCRUM ALLIANCE • </textPath></text></svg>
+                            <div class="seal__core"><span class="seal__acr">CSM</span><span class="seal__meta">Scrum Alliance</span></div>
+                        </div>
+                        <div class="seal" data-reveal="scale" style="--d:0.21s">
+                            <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="seal3" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#seal3" textLength="500" lengthAdjust="spacing">COMPTIA SECURITY+ CE • COMPTIA · 2025 • </textPath></text></svg>
+                            <div class="seal__core"><span class="seal__acr">Sec+</span><span class="seal__meta">CompTIA · 2025</span></div>
+                        </div>
+                        <div class="seal" data-reveal="scale" style="--d:0.28s">
+                            <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="seal4" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#seal4" textLength="500" lengthAdjust="spacing">CERTIFIED AI GOVERNANCE PROFESSIONAL • SMU ACADEMY · 2026 • </textPath></text></svg>
+                            <div class="seal__core"><span class="seal__acr">CAIGP</span><span class="seal__meta">SMU Academy · 2026</span></div>
+                        </div>
+                    </div>
+                    <div class="creds">
+                        <div class="honours" data-reveal>
+                            <h3 class="creds__h">Honours &amp; awards</h3>
+                            <div class="award-row"><span class="award-row__y">2022</span><span><span class="award-row__t">SMU Merit Award</span><span class="award-row__i">Singapore Management University</span></span></div>
+                            <a class="award-row" href="algo_trade.html"><span class="award-row__y">2021</span><span><span class="award-row__t">Singapore Algo Trading Challenge — 1st Place →</span><span class="award-row__i">Algogene, IG Trading, IBM, Tradingplc</span></span></a>
+                            <div class="award-row"><span class="award-row__y">2021</span><span><span class="award-row__t">Best Kaizen Award — Revised Rail Wear Maintenance Limits</span><span class="award-row__i">SMRT</span></span></div>
+                            <a class="award-row" href="laser_track_trolley.html"><span class="award-row__y">2018</span><span><span class="award-row__t">SUTD Capstone — 2nd Place (ORCA laser track trolley) →</span><span class="award-row__i">Singapore University of Technology and Design</span></span></a>
+                            <a class="award-row" href="thales_arduino.html"><span class="award-row__y">2018</span><span><span class="award-row__t">Thales Arduino Project — National Champions →</span><span class="award-row__i">Thales</span></span></a>
+                            <div class="award-row"><span class="award-row__y">2018</span><span><span class="award-row__t">SUTD Honours List</span><span class="award-row__i">Singapore University of Technology and Design</span></span></div>
+                            <div class="award-row"><span class="award-row__y">2016</span><span><span class="award-row__t">Minister&#x27;s Innovation Award (Distinguished Award)</span><span class="award-row__i">Ministry of Transport</span></span></div>
+                            <div class="award-row"><span class="award-row__y">2015</span><span><span class="award-row__t">Singapore Industry Scholarship</span><span class="award-row__i">Ministry of Education</span></span></div>
+                        </div>
+                        <div class="certs" data-reveal style="--d:.1s">
+                            <h3 class="creds__h">Certifications <sup>18</sup></h3>
+                            <div class="cert-group"><h4>Delivery &amp; product</h4><ul class="cert-list"><li class="cert"><b>Project Management Professional (PMP)</b><span>Project Management Institute · 2020</span></li><li class="cert"><b>Certified Scrum Product Owner (CSPO)</b><span>Scrum Alliance · 2020</span></li><li class="cert"><b>Certified ScrumMaster (CSM)</b><span>Scrum Alliance</span></li><li class="cert"><b>Lean Six Sigma White Belt</b><span>Council for Six Sigma Certification · 2020</span></li><li class="cert"><b>NICF – PMP course</b><span>NTUC LearningHub · 2020</span></li></ul></div>
+                            <div class="cert-group"><h4>AI, research &amp; governance</h4><ul class="cert-list"><li class="cert"><b>Certified AI Governance Professional (CAIGP)</b><span>SMU Academy · 2026</span></li><li class="cert"><b>IRB Training for Researchers</b><span>CITI Program · 2025</span></li><li class="cert"><b>Conflicts of Interest Module</b><span>CITI Program · 2025</span></li></ul></div>
+                            <div class="cert-group"><h4>Security</h4><ul class="cert-list"><li class="cert"><b>CompTIA Security+ ce</b><span>CompTIA · 2025</span></li><li class="cert"><b>CompTIA A+ Cyber</b><span>CompTIA · 2024</span></li></ul></div>
+                            <div class="cert-group"><h4>Data &amp; analytics</h4><ul class="cert-list"><li class="cert"><b>Analyzing and Visualizing Data with Power BI</b><span>NTUC LearningHub · 2021</span></li><li class="cert"><b>Mastering Data Analysis</b><span>NTUC LearningHub · 2020</span></li><li class="cert"><b>NICF – SQL Scripting and Database Concepts</b><span>IT Enabler Consultancy · 2022</span></li><li class="cert"><b>ElasticSearch</b><span>upGrad KnowledgeHut · 2022</span></li><li class="cert"><b>Financial Analysis Level 3</b><span>NTUC LearningHub · 2024</span></li></ul></div>
+                            <div class="cert-group"><h4>People &amp; leadership</h4><ul class="cert-list"><li class="cert"><b>Unit Logistics Officer Course (ULOC)</b><span>Singapore Army · 2024</span></li><li class="cert"><b>Fundamentals of Classroom Pedagogy</b><span>Stamford Classroom · 2025</span></li><li class="cert"><b>NCSF Certified Personal Trainer</b><span>National Council on Strength &amp; Fitness · 2019</span></li></ul></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="contact" id="contact">
+            <div class="gridpaper-dark" aria-hidden="true"></div>
+            <div class="wrap" style="position:relative">
+                <p class="contact__kicker">06 — contact</p>
+                <h2 class="contact__big" data-split>Say <em>hello.</em></h2>
+                <a class="contact__mail" href="mailto:jooern@live.com" data-cursor="mail">jooern@live.com <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                <ul class="socials">
+                    <li><a href="https://www.linkedin.com/in/joo-ern-chin-2a2760ab/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+                    <li><a href="https://github.com/jooern81" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+                    <li><a href="https://www.kaggle.com/jooern" target="_blank" rel="noopener">Kaggle <span aria-hidden="true">↗</span></a></li>
+                    <li><a href="https://leetcode.com/jooern/" target="_blank" rel="noopener">LeetCode <span aria-hidden="true">↗</span></a></li>
+                    <li><a href="https://arxiv.org/abs/2609.13840" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a></li>
+                </ul>
+                <div class="footer-bar">
+                    <span>© 2026 Joo Ern Chin</span>
+                    <span>Singapore · <span data-clock>--:--:-- SGT</span></span>
+                    <a href="#content">Back to top ↑</a>
+                </div>
             </div>
-        </section>
-        
-        
-        <!-- Footer -->
-        <footer class="footer">
-            <!-- replace with your own email address -->
-            <a href="mailto:jooern@live.com" class="footer__link">jooern@live.com</a>
-            <ul class="social-list">
-                <li class="social-list__item">
-                    <a class="social-list__link" href="https://www.kaggle.com/jooern">
-                        <i class="fab fa-kaggle"></i>
-                    </a>
-                </li>
-                <li class="social-list__item">
-                    <a class="social-list__link" href="https://www.linkedin.com/in/joo-ern-chin-2a2760ab/">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                </li>
-                <li class="social-list__item">
-                    <a class="social-list__link" href="https://leetcode.com/jooern/">
-                        <i class="fa fa-gamepad"></i>
-                    </a>
-                </li>
-                <li class="social-list__item">
-                    <a class="social-list__link" href="https://github.com/jooern81">
-                        <i class="fab fa-github"></i>
-                    </a>
-                </li>
-            </ul>
         </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
         
-        
-        <script src="index.js"></script>
-        
+        <script src="index.js" defer></script>
     </body>
 </html>
