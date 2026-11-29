@@ -553,6 +553,235 @@
         }
     }
 
+    /* ---------- What I do: pinned scroll story ----------
+       Scroll progress through the pinned section picks the discipline; a particle
+       field re-forms into a live diagram of it: bars + a forecast with its uncertainty
+       cone; three-phase power + meshing gears; a Bézier with handles + a squircle that
+       morphs; and </> with code being typed. */
+    const disc = $('[data-disc]');
+    if (disc) {
+        const items = $$('.disc__item', disc), btns = $$('.disc__nav button', disc);
+        const capEl = $('[data-cap]', disc), meter = $('.disc__meter', disc);
+        const CAPS = ['fig. 01 — bars, and a forecast', 'fig. 02 — three-phase power, two gears', 'fig. 03 — a Bézier, handles and all', 'fig. 04 — automate the not-obvious'];
+        let step = 0, field = null;
+        const setStep = (i) => {
+            if (i === step) return;
+            step = i;
+            items.forEach((el, k) => el.classList.toggle('is-active', k === i));
+            btns.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+            if (capEl) capEl.textContent = CAPS[i];
+            if (field) field.setStep(i);
+        };
+        const onDisc = () => {
+            const r = disc.getBoundingClientRect(), total = r.height - innerHeight;
+            const p = total > 0 ? clamp(-r.top / total, 0, 1) : 0;
+            if (meter) meter.style.setProperty('--dp', p.toFixed(3));
+            setStep(Math.min(3, Math.floor(p * 4)));
+        };
+        addEventListener('scroll', onDisc, { passive: true });
+        addEventListener('resize', onDisc);
+        btns.forEach((b, k) => b.addEventListener('click', () => {
+            const r = disc.getBoundingClientRect();
+            const top = scrollY + r.top + (r.height - innerHeight) * ((k + .5) / 4);
+            if (lenis) lenis.scrollTo(top, { duration: 1.2 }); else scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+        }));
+        const cvs = $('.disc__canvas', disc);
+        if (cvs && cvs.getContext) field = discField(cvs);
+        onDisc();
+    }
+
+    function discField(cv) {
+        const ctx = cv.getContext('2d');
+        // data = green, engineering = orange, design = cyan, programming = amber (same families as the hero)
+        const PAL = { light: [[22, 150, 70], [240, 84, 40], [18, 163, 186], [204, 140, 0]], dark: [[74, 222, 128], [255, 122, 77], [93, 230, 248], [250, 204, 21]] };
+        let W = 0, H = 0, dpr = 1, P = [], step = 0, t = 0, visible = false, dark = false, ink = [18, 18, 18], muted = [111, 109, 102];
+        const guide = [0, 0, 0, 0];
+        const M = { x: -1e4, y: -1e4 };
+        const TAU = Math.PI * 2;
+        const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+        const hexRGB = (hex) => { hex = hex.trim().replace('#', ''); const n = parseInt(hex.length === 3 ? hex.split('').map(c => c + c).join('') : hex, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+        const readTheme = () => {
+            const s = getComputedStyle(root);
+            ink = hexRGB(s.getPropertyValue('--ink') || '#121212'); muted = hexRGB(s.getPropertyValue('--muted') || '#6f6d66');
+            dark = (ink[0] + ink[1] + ink[2]) / 3 > 128;
+        };
+        const pal = () => dark ? PAL.dark : PAL.light;
+        const PAD = .12;
+        const X = u => W * (PAD + u * (1 - 2 * PAD)), Y = v => H * (PAD + v * (1 - 2 * PAD));
+
+        // ---- shapes: (particle, time) -> [u, v, alpha] in a unit box ----
+        const BARS = [.34, .48, .41, .6, .53, .72, .66, .84];
+        const line = (x) => .63 - .34 * x + .022 * Math.sin(x * 14 - t * 2);
+        function data(p) {
+            const q = p.q;
+            if (q < .58) {
+                // dots on a lattice inside each bar so the bars read as solid shapes
+                const nBar = Math.max(8, Math.round(P.length * .58)), j = Math.min(nBar - 1, Math.floor(q / .58 * nBar));
+                const bar = j % 8, k = Math.floor(j / 8), per = Math.ceil(nBar / 8), cols = 4, rows = Math.ceil(per / cols);
+                const bw = .075, gap = (.92 - 8 * bw) / 7, x0 = .04 + bar * (bw + gap);
+                const h = BARS[bar] * .62 * (1 + .045 * Math.sin(t * 1.6 + bar));
+                return [x0 + ((k % cols) + .5) / cols * bw, .9 - (Math.floor(k / cols) + .5) / rows * h, .9];
+            }
+            if (q < .82) { const x = .04 + (q - .58) / .24 * .92; return [x, line(x), 1]; }
+            const x = .62 + p.s1 * .34, spread = (x - .62) / .34 * .13;
+            return [x, line(x) + (p.s2 - .5) * 2 * spread, .45];
+        }
+        function gear(cx, cy, R, teeth, th, rot) {
+            const r = R * (1 + .13 * clamp(Math.sin(teeth * th) * 3, -1, 1));
+            return [cx + Math.cos(th + rot) * r, cy + Math.sin(th + rot) * r];
+        }
+        function eng(p) {
+            const q = p.q, rot = t * .45;
+            if (q < .32) return [...gear(.3, .34, .19, 12, q / .32 * TAU, rot), 1];
+            if (q < .37) { const th = (q - .32) / .05 * TAU; return [.3 + Math.cos(th) * .05, .34 + Math.sin(th) * .05, .7]; }
+            if (q < .52) {
+                const th = (q - .37) / .15 * TAU;
+                return [...gear(.546, .168, .1, 7, th, -rot * 12 / 7 + .22), 1];
+            }
+            const f = (q - .52) / .48 * 3, k = Math.floor(f), x = .04 + (f - k) * .92;
+            return [x, .79 + .085 * Math.sin(x * TAU * 1.6 - t * 2.4 + k * TAU / 3), .55 + k * .2];
+        }
+        const bez = (a, b, c, d, u) => { const m = 1 - u; return m * m * m * a + 3 * m * m * u * b + 3 * m * u * u * c + u * u * u * d; };
+        const ctrl = () => [[.06, .78], [.16, .12 + .05 * Math.sin(t * .9)], [.62 + .04 * Math.sin(t * .7), .06], [.94, .42]];
+        function design(p) {
+            const q = p.q, C = ctrl();
+            if (q < .36) { const u = q / .36; return [bez(C[0][0], C[1][0], C[2][0], C[3][0], u), bez(C[0][1], C[1][1], C[2][1], C[3][1], u), 1]; }
+            if (q < .46) {
+                const u = (q - .36) / .1, [a, b] = u < .5 ? [C[0], C[1]] : [C[3], C[2]], k = (u % .5) * 2;
+                return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, .5];
+            }
+            if (q < .54) {
+                const u = (q - .46) / .08, which = Math.floor(u * 4), k = (u * 4) % 1, c = C[which];
+                if (which === 1 || which === 2) {  // square handles
+                    const side = Math.floor(k * 4), e = (k * 4) % 1, h = .022;
+                    const pts = [[-h, -h], [h, -h], [h, h], [-h, h]], a = pts[side], b = pts[(side + 1) % 4];
+                    return [c[0] + a[0] + (b[0] - a[0]) * e, c[1] + a[1] + (b[1] - a[1]) * e, 1];
+                }
+                return [c[0] + Math.cos(k * TAU) * .016, c[1] + Math.sin(k * TAU) * .016, 1];
+            }
+            const n = 2.4 + 2.2 * (.5 + .5 * Math.sin(t * .8)), th = (q - .54) / .46 * TAU, rot = t * .2;
+            const cx = Math.cos(th), sy = Math.sin(th);
+            const x = Math.sign(cx) * Math.pow(Math.abs(cx), 2 / n) * .15, y = Math.sign(sy) * Math.pow(Math.abs(sy), 2 / n) * .15;
+            return [.62 + x * Math.cos(rot) - y * Math.sin(rot), .74 + x * Math.sin(rot) + y * Math.cos(rot), .85];
+        }
+        const GLYPH = [[[.30, .14], [.14, .29], [.30, .44]], [[.56, .08], [.44, .50]], [[.70, .14], [.86, .29], [.70, .44]]];
+        const SEGS = []; let GLEN = 0;
+        GLYPH.forEach(pl => { for (let i = 0; i < pl.length - 1; i++) { const a = pl[i], b = pl[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]); SEGS.push([a, b, l]); GLEN += l; } });
+        const CODE = [[0, .62], [.07, .48], [.07, .7], [.14, .4], [.07, .55], [0, .3], [.07, .52]];
+        function code(p) {
+            const q = p.q;
+            if (q < .42) {
+                let d = q / .42 * GLEN;
+                for (const [a, b, l] of SEGS) {
+                    if (d <= l) { const k = d / l, nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l, j = (p.s2 - .5) * .02; return [a[0] + (b[0] - a[0]) * k + nx * j, a[1] + (b[1] - a[1]) * k + ny * j, 1]; }
+                    d -= l;
+                }
+            }
+            const typed = .52 * ((t * .32) % 1), last = CODE.length - 1;
+            const caretX = .04 + CODE[last][0] * .9 + typed * .9, lineY = (k) => .58 + k * .052;
+            if (q >= .93) return [caretX + .008, lineY(last) + (p.s2 - .5) * .035, -1];
+            const total = CODE.reduce((s, c) => s + c[1], 0);
+            let d = (q - .42) / .51 * total;
+            for (let k = 0; k < CODE.length; k++) {
+                const [ind, len] = CODE[k];
+                if (d <= len) {
+                    if (k === last && d > typed) return [caretX, lineY(k), .25];
+                    return [.04 + ind * .9 + d * .9, lineY(k), k === last ? 1 : .7];
+                }
+                d -= len;
+            }
+            return [caretX, lineY(last), .3];
+        }
+        const SHAPES = [data, eng, design, code];
+
+        function size() {
+            const r = cv.getBoundingClientRect();
+            dpr = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height;
+            cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const N = W < 380 ? 300 : 460;
+            if (P.length !== N) {
+                P = Array.from({ length: N }, (_, i) => ({ q: i / N, s1: Math.random(), s2: Math.random(), s3: Math.random(),
+                    x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, shape: step, next: step, wait: 0, c: pal()[step].slice() }));
+            }
+            if (reduce) draw(true);
+        }
+
+        function guides() {
+            ctx.font = '500 10px "JetBrains Mono", ui-monospace, monospace'; ctx.textBaseline = 'middle';
+            const lab = (txt, u, v, a, align = 'left') => { ctx.textAlign = align; ctx.fillStyle = rgba(muted, a); ctx.fillText(txt, X(u), Y(v)); ctx.textAlign = 'left'; };
+            const ln = (u1, v1, u2, v2, a, dash) => { ctx.setLineDash(dash || []); ctx.strokeStyle = rgba(muted, a); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(u1), Y(v1)); ctx.lineTo(X(u2), Y(v2)); ctx.stroke(); ctx.setLineDash([]); };
+            let a = guide[0];
+            if (a > .01) { ln(.0, .9, 1, .9, .6 * a); ln(.0, .3, .0, .9, .4 * a); ln(.62, .2, .62, .9, .5 * a, [3, 4]); lab('now', .63, .22, a); lab('actual', .04, .96, a); lab('forecast ± uncertainty', 1, .96, a, 'right'); }
+            a = guide[1];
+            if (a > .01) {
+                ln(.22, .34, .38, .34, .35 * a); ln(.3, .26, .3, .42, .35 * a); lab('z = 12', .3, .6, a, 'center'); lab('z = 7', .546, .02, a, 'center');
+                ln(.0, .79, 1, .79, .35 * a, [3, 4]); lab('φA  φB  φC', 1, .66, a, 'right'); lab('120° apart', 1, .93, a, 'right');
+            }
+            a = guide[2];
+            if (a > .01) {
+                const C = ctrl();
+                ctx.strokeStyle = rgba(muted, .35 * a); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(C[0][0]), Y(C[0][1]));
+                ctx.bezierCurveTo(X(C[1][0]), Y(C[1][1]), X(C[2][0]), Y(C[2][1]), X(C[3][0]), Y(C[3][1])); ctx.stroke();
+                ['P0', 'P1', 'P2', 'P3'].forEach((n, i) => lab(n, C[i][0] + .035, C[i][1] - .02, a));
+                lab('n = superellipse', .62, .96, a, 'center');
+            }
+            a = guide[3];
+            if (a > .01) { lab('~/automate.py', .04, .54, a); CODE.forEach((_, k) => lab(String(k + 1).padStart(2, ' '), -.04, .58 + k * .052, .7 * a, 'right')); }
+        }
+
+        function draw(snap) {
+            ctx.clearRect(0, 0, W, H);
+            guides();
+            const blink = Math.sin(t * 7) > 0 ? 1 : .12;
+            for (const p of P) {
+                const [u, v, a0] = SHAPES[p.shape](p);
+                if (snap) { p.x = X(u); p.y = Y(v); p.c = pal()[p.shape].slice(); }
+                const a = a0 < 0 ? blink : a0;
+                ctx.fillStyle = rgba(p.c, a);
+                ctx.beginPath(); ctx.arc(p.x, p.y, 1.15 + p.s2 * 1.25, 0, TAU); ctx.fill();
+            }
+        }
+
+        let last = performance.now();
+        function frame(now) {
+            const dt = Math.min(.05, (now - last) / 1000); last = now;
+            if (visible && !document.hidden) {
+                t += dt;
+                for (let i = 0; i < 4; i++) guide[i] += ((i === step ? 1 : 0) - guide[i]) * Math.min(1, dt * 4);
+                const target = pal();
+                for (const p of P) {
+                    if (p.wait > 0) { p.wait -= dt; if (p.wait <= 0) p.shape = p.next; }
+                    const [u, v] = SHAPES[p.shape](p), tx = X(u), ty = Y(v);
+                    let ax = (tx - p.x) * 46 - p.vx * 9.5, ay = (ty - p.y) * 46 - p.vy * 9.5;
+                    const dx = p.x - M.x, dy = p.y - M.y, d = Math.hypot(dx, dy);
+                    if (d < 80) { const f = (1 - d / 80) * 5200; ax += dx / (d || 1) * f; ay += dy / (d || 1) * f; }
+                    p.vx += ax * dt; p.vy += ay * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+                    const c = target[p.shape], k = Math.min(1, dt * 3.5);
+                    p.c[0] += (c[0] - p.c[0]) * k; p.c[1] += (c[1] - p.c[1]) * k; p.c[2] += (c[2] - p.c[2]) * k;
+                }
+                draw(false);
+            } else last = now;
+            requestAnimationFrame(frame);
+        }
+
+        readTheme(); if (reduce) guide[step] = 1; size();
+        if (window.ResizeObserver) new ResizeObserver(size).observe(cv); else addEventListener('resize', size);
+        new MutationObserver(() => { readTheme(); if (reduce) draw(true); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+        matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readTheme);
+        cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); M.x = e.clientX - r.left; M.y = e.clientY - r.top; }, { passive: true });
+        cv.addEventListener('pointerleave', () => { M.x = M.y = -1e4; });
+        new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(cv);
+        if (!reduce) requestAnimationFrame(frame);
+        return {
+            setStep(i) {
+                step = i;
+                if (reduce) { P.forEach(p => { p.shape = p.next = i; }); guide.fill(0); guide[i] = 1; draw(true); return; }
+                // sweep left-to-right with a little scatter
+                for (const p of P) { p.next = i; p.wait = p.s1 * .22 + (p.x / (W || 1)) * .38; }
+            }
+        };
+    }
+
     /* ---------- marquee speeds up with scroll velocity ---------- */
     const mq = $('.marquee__track');
     if (mq && !reduce && mq.getAnimations) {
