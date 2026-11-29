@@ -1005,6 +1005,28 @@ html.is-doc { font-size: 100%; background: var(--bg); color: var(--ink); }
 html.is-doc body { max-width: none; margin: 0; padding: 0; overflow: visible; overflow-x: clip; height: auto; line-height: 1.65; font-family: var(--ff-serif); font-size: clamp(1.02rem, .95rem + .3vw, 1.15rem); }
 html.is-doc .site-nav a, html.is-doc .site-nav ul { color: inherit; margin: 0; }
 
+/* centering fixes: inline styles from old pages + notebook exports */
+.portfolio-item-individual .demo-container {
+    width: min(100vw - 2 * var(--gutter), 1040px) !important; margin-left: 50% !important; margin-right: 0 !important;
+}
+.portfolio-item-individual .demo-container video { margin-left: auto !important; margin-right: auto !important; }
+/* hide the empty In/Out prompt column where it only pushes media off-centre */
+.is-notebook .jp-OutputArea-child:has(.jp-RenderedImage) .jp-OutputPrompt,
+.is-notebook .jp-OutputArea-child:has(iframe) .jp-OutputPrompt,
+.is-notebook .jp-MarkdownCell .jp-InputPrompt,
+.is-notebook .jp-Cell-inputWrapper:has(> .jp-RenderedMarkdown) .jp-InputPrompt,
+.is-notebook .jp-Cell-inputWrapper:has(> .jp-MarkdownOutput) .jp-InputPrompt,
+.is-notebook .output_area:has(.output_png) .prompt { display: none; }
+.is-notebook .jp-RenderedImage, .is-notebook .output_png { text-align: center; width: 100%; }
+.is-notebook .jp-RenderedHTMLCommon:has(> iframe) { padding-left: 0; padding-right: 0; width: 100%; }
+.is-notebook .jp-RenderedMarkdown:has(img) { padding-left: 0; padding-right: 0; }
+.is-notebook .jp-RenderedImage img,
+.is-notebook .output_png img,
+.is-notebook .jp-RenderedMarkdown img,
+.is-notebook .jp-MarkdownOutput img,
+.is-notebook .text_cell_render img,
+.is-notebook .jp-RenderedHTMLCommon iframe { display: block; margin-left: auto !important; margin-right: auto !important; }
+
 /* next project */
 .next { display: block; text-decoration: none; border-top: 1px solid var(--line-strong); position: relative; overflow: hidden; isolation: isolate; }
 .next::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--accent); transform: translateY(101%); transition: transform .7s var(--ease-in-out); }
