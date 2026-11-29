@@ -48,14 +48,14 @@
                 <div class="wrap">
                     <div class="p-hero__crumbs">
                         <a class="crumb" href="index.html#work"><span>←</span> All work</a>
-                        <span class="p-hero__count">03 / 28</span>
+                        <span class="p-hero__count">03 / 29</span>
                     </div>
                     <p class="p-hero__kicker">Regime-Aware</p>
                     <h1 class="p-hero__title" data-split>Market Signals Bot</h1>
                     <p class="p-hero__sub" data-reveal style="--d:.25s"><span class="hl">K-means market regimes and VIX rules, backtested and delivered to Telegram every weekday</span></p>
                     <ul class="p-hero__tags" data-reveal style="--d:.35s"><li class="chip">Data</li><li class="chip">Code</li></ul>
                     <figure class="p-hero__media" data-reveal="scale" style="--d:.2s">
-                        <img src="img/trading_signals/telegram_chat.webp" alt="Regime-Aware Market Signals Bot" width="1044" height="1148" style="view-transition-name: poster-trading_signals">
+                        <img src="img/trading_signals/hero_mockup.webp" alt="" width="1600" height="1000" class="framed" style="view-transition-name: poster-trading_signals">
                     </figure>
                 </div>
             </section>
@@ -64,6 +64,13 @@
 <div class="portfolio-item-individual">
 <p class="note">A personal research project. Not financial advice.</p>
 <p>Every weekday evening this bot posts a chart and a call (buy, hold or sell) for SPY and VT into a Telegram group, plus a chart-only panel for Singapore's STI.</p>
+<div class="stats stats--wide" data-powered><div class="stat"><div class="stat__n">3</div><div class="stat__l">markets: SPY · VT · STI</div></div><div class="stat"><div class="stat__n">k = 4</div><div class="stat__l">market regimes</div></div><div class="stat"><div class="stat__n">+8.6 pp</div><div class="stat__l">from regime smoothing</div></div><div class="stat"><div class="stat__n">5</div><div class="stat__l">evenings a week</div></div></div>
+<div class="sample"><div class="sample__h"><b>The evening message</b><span class="sample__badge sample__badge--real">25–26 Nov 2026, from the Telegram group</span></div>
+<div class="sig">
+<div class="sig__card"><h5>SPY</h5><div class="sig__call">HOLD</div><dl><dt>strategy</dt><dd>BB · VIX clustered</dd><dt>strong buys (1y)</dt><dd>25</dd><dt>weak buys</dt><dd>9</dd><dt>weak sells</dt><dd>3</dd></dl></div>
+<div class="sig__card"><h5>VT (VWRA)</h5><div class="sig__call">HOLD</div><dl><dt>strategy</dt><dd>BB/RSI · VIX regime</dd><dt>strong buys (1y)</dt><dd>18</dd><dt>weak sells</dt><dd>3</dd><dt>regimes</dt><dd>k-means, k = 4</dd></dl></div>
+<div class="sig__card"><h5>STI</h5><div class="sig__call">HOLD</div><dl><dt>mode</dt><dd>chart-only</dd><dt>investable proxy</dt><dd>ES3.SI</dd><dt>overlays</dt><dd>EMA 50 · Bollinger</dd><dt>momentum</dt><dd>RSI</dd></dl></div>
+</div></div>
 <h3>The strategies</h3>
 <p><b>SPY</b> uses VIX Bollinger-band mean reversion with a spike-fade rule: buy when fear spikes and starts to fade. <b>VT</b> uses a hybrid that switches between momentum and mean reversion depending on the market regime, where the regimes come from k-means clustering (k = 4) with VIX as a feature, and RSI as a confirmation.</p>
 <div class="gallery" style="--cols:2"><figure><img src="img/trading_signals/spy_chart.webp" alt="SPY chart with signals, RSI and VIX bands" loading="lazy" decoding="async" width="1289" height="924">SPY: signals, RSI and VIX bands</figure><figure><img src="img/trading_signals/vt_chart.webp" alt="VT chart with Bollinger bands and signals" loading="lazy" decoding="async" width="1456" height="834">VT: regime-clustered Bollinger/RSI</figure></div>
@@ -75,6 +82,9 @@
 <li>A data sanity guard refuses to issue a signal on a suspect price bar, and says so.</li>
 <li>A heartbeat on a separate channel alerts me if the daily run stops, and a monthly report checks live execution against the backtest's assumptions.</li>
 </ul>
+<div class="sample"><div class="sample__h"><b>Go-live stages</b><span class="sample__badge sample__badge--real">from the asset registry</span></div>
+<div class="ladder"><div class="lit"><b>Chart-only</b><span>charts, no signals · STI</span></div><div class="lit"><b>Research</b><span>adopted only if train, validation and holdout are all positive</span></div><div class="lit"><b>Paper</b><span>signals written to the live ledger, no pings, ≥ 6 months</span></div><div class="lit"><b>Advisory</b><span>full signals with text pings · SPY, VT</span></div></div>
+<p style="margin-top:.8em;color:var(--muted)">Promotion only happens through the anti-overfit gates, and a human applies every re-tune.</p></div>
 <p><img src="img/trading_signals/sti_chart.webp" alt="STI chart with EMA and Bollinger bands" loading="lazy" decoding="async" width="1456" height="834">STI: chart-only, with an investable proxy noted</p>
 </div>
             </div>
@@ -83,7 +93,7 @@
         <a class="next" href="spark.html" data-cursor="next">
             <div class="wrap next__inner">
                 <div>
-                    <span class="next__label">Next project — 04 / 28</span>
+                    <span class="next__label">Next project — 04 / 29</span>
                     <span class="next__title">Enterprise LLM Platform <span class="next__arrow">→</span></span>
                 </div>
                 <img class="next__img" src="img/spark/card.webp" alt="" loading="lazy" style="view-transition-name: poster-spark">

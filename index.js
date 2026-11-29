@@ -102,7 +102,7 @@
         try { figs = $$('.article .portfolio-item-individual > p:has(> img), .article .portfolio-item-individual > .demo-container'); }
         catch (e) { figs = []; } // :has() unsupported — figures simply stay visible
     }
-    const revealTargets = [...$$('[data-reveal], .split, .service, .fill, .is-countable'), ...figs];
+    const revealTargets = [...$$('[data-reveal], .split, .service, .fill, .is-countable, .sample'), ...figs];
     if ('IntersectionObserver' in window) {
         const ro = new IntersectionObserver(entries => {
             entries.forEach(en => {
@@ -556,13 +556,14 @@
     /* ---------- What I do: pinned scroll story ----------
        Scroll progress through the pinned section picks the discipline; a particle
        field re-forms into a live diagram of it: bars + a forecast with its uncertainty
-       cone; three-phase power + meshing gears; a Bézier with handles + a squircle that
-       morphs; and </> with code being typed. */
+       cone; three-phase power + meshing gears; and three of my own designs:
+        (Third Eye AR headset, PlusBoard, #showerthoughts); and </> with code being typed. */
     const disc = $('[data-disc]');
     if (disc) {
         const items = $$('.disc__item', disc), btns = $$('.disc__nav button', disc);
         const capEl = $('[data-cap]', disc), meter = $('.disc__meter', disc);
-        const CAPS = ['fig. 01 — bars, and a forecast', 'fig. 02 — three-phase power, two gears', 'fig. 03 — a Bézier, handles and all', 'fig. 04 — automate the not-obvious'];
+        const CAPS = ['fig. 01 — bars, and a forecast', 'fig. 02 — three-phase power, two gears', 'fig. 03a — Third Eye AR headset, Thales 2018', 'fig. 04 — automate the not-obvious'];
+        const DESIGN_CAPS = ['fig. 03a — Third Eye AR headset, Thales 2018', 'fig. 03b — PlusBoard, a better breadboard', 'fig. 03c — #showerthoughts, Night Festival 2016'];
         let step = 0, field = null;
         const setStep = (i) => {
             if (i === step) return;
@@ -586,7 +587,10 @@
             if (lenis) lenis.scrollTo(top, { duration: 1.2 }); else scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
         }));
         const cvs = $('.disc__canvas', disc);
-        if (cvs && cvs.getContext) field = discField(cvs);
+        if (cvs && cvs.getContext) {
+            field = discField(cvs);
+            field.onSub = (k) => { if (step === 2 && capEl) capEl.textContent = DESIGN_CAPS[k]; };
+        }
         onDisc();
     }
 
@@ -641,29 +645,97 @@
             const f = (q - .52) / .48 * 3, k = Math.floor(f), x = .04 + (f - k) * .92;
             return [x, .79 + .085 * Math.sin(x * TAU * 1.6 - t * 2.4 + k * TAU / 3), .55 + k * .2];
         }
-        const bez = (a, b, c, d, u) => { const m = 1 - u; return m * m * m * a + 3 * m * m * u * b + 3 * m * u * u * c + u * u * u * d; };
-        const ctrl = () => [[.06, .78], [.16, .12 + .05 * Math.sin(t * .9)], [.62 + .04 * Math.sin(t * .7), .06], [.94, .42]];
-        function design(p) {
-            const q = p.q, C = ctrl();
-            if (q < .36) { const u = q / .36; return [bez(C[0][0], C[1][0], C[2][0], C[3][0], u), bez(C[0][1], C[1][1], C[2][1], C[3][1], u), 1]; }
-            if (q < .46) {
-                const u = (q - .36) / .1, [a, b] = u < .5 ? [C[0], C[1]] : [C[3], C[2]], k = (u % .5) * 2;
-                return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, .5];
+        // ---- Product Design: three of my own designs, cycled while this step is active ----
+        //   0 Third Eye AR headset (Thales Arduino '18) · 1 PlusBoard · 2 #showerthoughts (Night Festival '16)
+        let dsub = 0, dsubT = 0;
+        const DESIGN_N = 3, DESIGN_HOLD = 3.8;
+        const RED = () => dark ? [255, 92, 92] : [222, 52, 52];
+        const hsl = (h, s, l) => { // -> [r,g,b]
+            const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+            const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
+            return [f(0) * 255, f(8) * 255, f(4) * 255];
+        };
+        const seg = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+        const rectPath = (x0, y0, x1, y1, k) => { // perimeter, k in [0,1)
+            const w = x1 - x0, h = y1 - y0, L = 2 * (w + h); let d = k * L;
+            if (d < w) return [x0 + d, y0]; d -= w;
+            if (d < h) return [x1, y0 + d]; d -= h;
+            if (d < w) return [x1 - d, y1]; d -= w;
+            return [x0, y1 - d];
+        };
+        function helmet(p) {
+            const q = p.q, cx = .6, cy = .52, R = .3;
+            if (q < .40) { // thick headband arc over the top, 200° -> -20°
+                const th = (200 - (q / .40) * 220) * Math.PI / 180, r = R - p.s2 * .05;
+                return [cx + Math.cos(th) * r, cy - Math.sin(th) * r, 1];
             }
-            if (q < .54) {
-                const u = (q - .46) / .08, which = Math.floor(u * 4), k = (u * 4) % 1, c = C[which];
-                if (which === 1 || which === 2) {  // square handles
-                    const side = Math.floor(k * 4), e = (k * 4) % 1, h = .022;
-                    const pts = [[-h, -h], [h, -h], [h, h], [-h, h]], a = pts[side], b = pts[(side + 1) % 4];
-                    return [c[0] + a[0] + (b[0] - a[0]) * e, c[1] + a[1] + (b[1] - a[1]) * e, 1];
-                }
-                return [c[0] + Math.cos(k * TAU) * .016, c[1] + Math.sin(k * TAU) * .016, 1];
+            const lx = cx + Math.cos(200 * Math.PI / 180) * R, ly = cy - Math.sin(200 * Math.PI / 180) * R; // left end ≈ (.32,.62)
+            const rx = cx + Math.cos(-20 * Math.PI / 180) * R, ry = cy - Math.sin(-20 * Math.PI / 180) * R; // right end ≈ (.88,.62)
+            if (q < .50) { const k = (q - .40) / .10; return [lx + (p.s2 - .5) * .035, ly + .04 + k * .3, .9]; }       // adjustable arm (with holes)
+            if (q < .58) { const [x, y] = rectPath(lx - .045, ly - .055, lx + .045, ly + .035, (q - .50) / .08); return [x, y, 1]; } // camera + mic box
+            if (q < .68) { const [x, y] = rectPath(.06, ly + .02, lx - .045, ly + .055, (q - .58) / .10); return [x, y, .45]; }    // transparent lens
+            if (q < .78) { const k = (q - .68) / .10; return [rx + (p.s2 - .5) * .03, ry + k * .28, .9]; }               // back strap
+            // AR feed floating in front of the lens: corner brackets, reticle, data lines
+            const u = (q - .78) / .22, flick = .55 + .45 * Math.sin(t * 9 + p.s1 * 6) * Math.sin(t * 2.3);
+            const x0 = .02, y0 = .14, x1 = .27, y1 = .42, c = .05;
+            if (u < .5) {
+                const corner = Math.floor(u * 8), k = (u * 8) % 1, half = corner % 2, which = corner >> 1;
+                const cxp = which & 1 ? x1 : x0, cyp = which & 2 ? y1 : y0, sx = which & 1 ? -1 : 1, sy = which & 2 ? -1 : 1;
+                return half ? [cxp, cyp + sy * c * k, flick] : [cxp + sx * c * k, cyp, flick];
             }
-            const n = 2.4 + 2.2 * (.5 + .5 * Math.sin(t * .8)), th = (q - .54) / .46 * TAU, rot = t * .2;
-            const cx = Math.cos(th), sy = Math.sin(th);
-            const x = Math.sign(cx) * Math.pow(Math.abs(cx), 2 / n) * .15, y = Math.sign(sy) * Math.pow(Math.abs(sy), 2 / n) * .15;
-            return [.62 + x * Math.cos(rot) - y * Math.sin(rot), .74 + x * Math.sin(rot) + y * Math.cos(rot), .85];
+            if (u < .75) { const th = (u - .5) / .25 * TAU; const r = .035 + .006 * Math.sin(t * 4); return [.145 + Math.cos(th) * r, .28 + Math.sin(th) * r, flick]; }
+            const line = Math.floor((u - .75) / .25 * 3), k = ((u - .75) / .25 * 3) % 1;
+            const len = [.16, .1, .13][line] * (.6 + .4 * Math.abs(Math.sin(t * 1.3 + line)));
+            return [.05 + k * len, .46 + line * .03, .7];
         }
+        function plusboard(p) {
+            const q = p.q, N = P.length;
+            if (q < .16) { // PlusPower module on top + board outline
+                const k = q / .16;
+                const [x, y] = k < .4 ? rectPath(.24, .1, .76, .28, k / .4) : rectPath(.24, .3, .76, .94, (k - .4) / .6);
+                return [x, y, 1];
+            }
+            if (q < .30) { // seven-segment "888"
+                const f = (q - .16) / .14 * 21, idx = Math.min(20, Math.floor(f)), k = f - Math.floor(f);
+                const d = Math.floor(idx / 7), s = idx % 7, w = .055, h = .05, ox = .385 + d * .115, oy = .19;
+                const S = [[[-w, -h * 2], [w, -h * 2]], [[w, -h * 2], [w, 0]], [[w, 0], [w, h * 2]], [[-w, h * 2], [w, h * 2]], [[-w, 0], [-w, h * 2]], [[-w, -h * 2], [-w, 0]], [[-w, 0], [w, 0]]];
+                const [x, y] = seg(S[s][0], S[s][1], k);
+                return [ox + x * .62, oy + y * .62, .5 + .5 * Math.abs(Math.sin(t * 3 + d)), RED()];
+            }
+            if (q < .92) { // pin lattice: 2 rails | main grid | 2 rails
+                const cols = [.28, .31, .37, .40, .43, .46, .49, .51, .54, .57, .60, .63, .69, .72];
+                const n = Math.max(1, Math.round(N * .62)), j = Math.min(n - 1, Math.floor((q - .30) / .62 * n));
+                const rows = Math.ceil(n / cols.length), col = j % cols.length, row = Math.floor(j / cols.length);
+                const rail = col < 2 || col > 11, rc = col === 0 || col === 13 ? RED() : col === 1 || col === 12 ? (dark ? [110, 160, 255] : [40, 90, 210]) : null;
+                const out = [cols[col], .35 + row / Math.max(1, rows - 1) * .55, rail ? .9 : .75];
+                if (rc) out.push(rc);
+                return out;
+            }
+            // the signature "+" access points for stripboard removal
+            const f = (q - .92) / .08 * 3, which = Math.min(2, Math.floor(f)), k = (f - which) * 2, cxp = [.335, .5, .665][which], cyp = .62, r = .025;
+            return k < 1 ? [cxp - r + k * 2 * r, cyp, 1] : [cxp, cyp - r + (k - 1) * 2 * r, 1];
+        }
+        // icosahedron for the soap-bubble polyhedra
+        const PHI = (1 + Math.sqrt(5)) / 2;
+        const IV = [[-1, PHI, 0], [1, PHI, 0], [-1, -PHI, 0], [1, -PHI, 0], [0, -1, PHI], [0, 1, PHI], [0, -1, -PHI], [0, 1, -PHI], [PHI, 0, -1], [PHI, 0, 1], [-PHI, 0, -1], [-PHI, 0, 1]].map(v => { const n = Math.hypot(...v); return v.map(c => c / n); });
+        const IE = [];
+        for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) { const d = Math.hypot(IV[i][0] - IV[j][0], IV[i][1] - IV[j][1], IV[i][2] - IV[j][2]); if (d < 1.1) IE.push([i, j]); }
+        const BUBBLES = [[.56, .56, .27, .35, 0], [.17, .26, .13, .6, 1.7], [.2, .82, .1, -.7, 4.4]]; // cx, cy, r, spin, phase
+        const BW = (() => { const tot = BUBBLES.reduce((s, b) => s + b[2], 0); let acc = 0; return BUBBLES.map(b => (acc += b[2] / tot)); })();
+        function bubbles(p) {
+            const q = p.q; let bi = BW.findIndex(w => q < w); if (bi < 0) bi = BUBBLES.length - 1;
+            const lo = bi ? BW[bi - 1] : 0, f = (q - lo) / (BW[bi] - lo) * IE.length, e = Math.min(IE.length - 1, Math.floor(f)), k = f - Math.floor(f);
+            const [cx, cy, r, spin, ph] = BUBBLES[bi], a = IV[IE[e][0]], b = IV[IE[e][1]];
+            let x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k, z = a[2] + (b[2] - a[2]) * k;
+            const ay = t * spin + ph, ax = t * spin * .6 + ph * .5;
+            [x, z] = [x * Math.cos(ay) + z * Math.sin(ay), -x * Math.sin(ay) + z * Math.cos(ay)];
+            [y, z] = [y * Math.cos(ax) - z * Math.sin(ax), y * Math.sin(ax) + z * Math.cos(ax)];
+            const bob = Math.sin(t * .9 + ph) * .018;
+            const hue = (e * 12 + bi * 70 + t * 45 + z * 60) % 360;
+            return [cx + x * r, cy + y * r + bob, .45 + .55 * (z + 1) / 2, hsl(hue, .85, dark ? .66 : .52)];
+        }
+        const DESIGNS = [helmet, plusboard, bubbles];
+        function design(p) { return DESIGNS[p.ds || 0](p); }
         const GLYPH = [[[.30, .14], [.14, .29], [.30, .44]], [[.56, .08], [.44, .50]], [[.70, .14], [.86, .29], [.70, .44]]];
         const SEGS = []; let GLEN = 0;
         GLYPH.forEach(pl => { for (let i = 0; i < pl.length - 1; i++) { const a = pl[i], b = pl[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]); SEGS.push([a, b, l]); GLEN += l; } });
@@ -719,11 +791,10 @@
             }
             a = guide[2];
             if (a > .01) {
-                const C = ctrl();
-                ctx.strokeStyle = rgba(muted, .35 * a); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(C[0][0]), Y(C[0][1]));
-                ctx.bezierCurveTo(X(C[1][0]), Y(C[1][1]), X(C[2][0]), Y(C[2][1]), X(C[3][0]), Y(C[3][1])); ctx.stroke();
-                ['P0', 'P1', 'P2', 'P3'].forEach((n, i) => lab(n, C[i][0] + .035, C[i][1] - .02, a));
-                lab('n = superellipse', .62, .96, a, 'center');
+                const fade = a * Math.min(1, dsubT * 2.5, (DESIGN_HOLD - dsubT) * 3 + .15);
+                if (dsub === 0) { lab('AR feed', .02, .08, fade); lab('transparent lens', .06, .74, fade); lab('camera · mic · GPS', .32, .5, fade); ln(.32, .53, .32, .57, .5 * fade); }
+                if (dsub === 1) { lab('PlusPower 3.3–30 V', .78, .19, fade); lab('pins in 4s', .78, .5, fade); lab('"+" stripboard release', .5, .99, fade, 'center'); lab('brick studs', .02, .4, fade); }
+                if (dsub === 2) { lab('iridescent polyhedra', .5, .99, fade, 'center'); lab('a bathroom of thoughts', .5, .03, fade, 'center'); }
             }
             a = guide[3];
             if (a > .01) { lab('~/automate.py', .04, .54, a); CODE.forEach((_, k) => lab(String(k + 1).padStart(2, ' '), -.04, .58 + k * .052, .7 * a, 'right')); }
@@ -734,8 +805,8 @@
             guides();
             const blink = Math.sin(t * 7) > 0 ? 1 : .12;
             for (const p of P) {
-                const [u, v, a0] = SHAPES[p.shape](p);
-                if (snap) { p.x = X(u); p.y = Y(v); p.c = pal()[p.shape].slice(); }
+                const [u, v, a0, col] = SHAPES[p.shape](p);
+                if (snap) { p.x = X(u); p.y = Y(v); p.c = (col || pal()[p.shape]).slice(); }
                 const a = a0 < 0 ? blink : a0;
                 ctx.fillStyle = rgba(p.c, a);
                 ctx.beginPath(); ctx.arc(p.x, p.y, 1.15 + p.s2 * 1.25, 0, TAU); ctx.fill();
@@ -748,15 +819,24 @@
             if (visible && !document.hidden) {
                 t += dt;
                 for (let i = 0; i < 4; i++) guide[i] += ((i === step ? 1 : 0) - guide[i]) * Math.min(1, dt * 4);
+                if (step === 2) {
+                    dsubT += dt;
+                    if (dsubT > DESIGN_HOLD) {
+                        dsubT = 0; dsub = (dsub + 1) % DESIGN_N;
+                        for (const p of P) p.dsWait = p.s1 * .25 + (p.x / (W || 1)) * .4;
+                        if (api.onSub) api.onSub(dsub);
+                    }
+                }
                 const target = pal();
                 for (const p of P) {
                     if (p.wait > 0) { p.wait -= dt; if (p.wait <= 0) p.shape = p.next; }
-                    const [u, v] = SHAPES[p.shape](p), tx = X(u), ty = Y(v);
+                    if (p.dsWait > 0) { p.dsWait -= dt; if (p.dsWait <= 0) p.ds = dsub; }
+                    const [u, v, , col] = SHAPES[p.shape](p), tx = X(u), ty = Y(v);
                     let ax = (tx - p.x) * 46 - p.vx * 9.5, ay = (ty - p.y) * 46 - p.vy * 9.5;
                     const dx = p.x - M.x, dy = p.y - M.y, d = Math.hypot(dx, dy);
                     if (d < 80) { const f = (1 - d / 80) * 5200; ax += dx / (d || 1) * f; ay += dy / (d || 1) * f; }
                     p.vx += ax * dt; p.vy += ay * dt; p.x += p.vx * dt; p.y += p.vy * dt;
-                    const c = target[p.shape], k = Math.min(1, dt * 3.5);
+                    const c = col || target[p.shape], k = Math.min(1, dt * (col ? 6 : 3.5));
                     p.c[0] += (c[0] - p.c[0]) * k; p.c[1] += (c[1] - p.c[1]) * k; p.c[2] += (c[2] - p.c[2]) * k;
                 }
                 draw(false);
@@ -772,14 +852,16 @@
         cv.addEventListener('pointerleave', () => { M.x = M.y = -1e4; });
         new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(cv);
         if (!reduce) requestAnimationFrame(frame);
-        return {
+        const api = {
             setStep(i) {
+                if (i === 2 && step !== 2) { dsub = 0; dsubT = 0; P.forEach(p => { p.ds = 0; p.dsWait = 0; }); if (api.onSub) api.onSub(0); }
                 step = i;
                 if (reduce) { P.forEach(p => { p.shape = p.next = i; }); guide.fill(0); guide[i] = 1; draw(true); return; }
                 // sweep left-to-right with a little scatter
                 for (const p of P) { p.next = i; p.wait = p.s1 * .22 + (p.x / (W || 1)) * .38; }
             }
         };
+        return api;
     }
 
     /* ---------- marquee speeds up with scroll velocity ---------- */

@@ -48,7 +48,7 @@
                 <div class="wrap">
                     <div class="p-hero__crumbs">
                         <a class="crumb" href="index.html#work"><span>←</span> All work</a>
-                        <span class="p-hero__count">04 / 28</span>
+                        <span class="p-hero__count">04 / 29</span>
                     </div>
                     <p class="p-hero__kicker">SPARK</p>
                     <h1 class="p-hero__title" data-split>Enterprise LLM Platform</h1>
@@ -81,6 +81,7 @@
 
             <div class="article">
 <div class="portfolio-item-individual">
+<div class="stats stats--wide" data-powered><div class="stat"><div class="stat__n">6</div><div class="stat__l">frontier models</div></div><div class="stat"><div class="stat__n">2</div><div class="stat__l">providers</div></div><div class="stat"><div class="stat__n">3</div><div class="stat__l">document formats</div></div><div class="stat"><div class="stat__n">1</div><div class="stat__l">sign-on for everyone</div></div></div>
 <p>SPARK started as my own initiative: give a whole organisation one secure place to use frontier models, grounded in its own documents, instead of a patchwork of personal accounts and copy-pasting. There are no screenshots on this page by design; the diagram above shows how it fits together.</p>
 <h3>What it does</h3>
 <ul>
@@ -90,6 +91,15 @@
 <li><b>Document generation.</b> PDF, Word and PowerPoint files on demand, straight from a conversation.</li>
 <li><b>Activity logging.</b> Every interaction is logged for usage and cost monitoring.</li>
 </ul>
+<div class="sample"><div class="sample__h"><b>What a conversation looks like</b><span class="sample__badge">illustrative · not company data</span></div>
+<div class="chat"><div class="chat__side"><h6>model</h6><span class="chip-s on">Claude Sonnet 4.5 <span>✓</span></span><span class="chip-s">GPT-5.1</span><span class="chip-s">Claude Haiku 4.5</span><span class="chip-s">GPT-4.1 mini</span>
+<h6>knowledge base</h6><span class="chip-s">HR policies <span>12 docs</span></span><h6>agents</h6><span class="chip-s">Policy explainer</span><span class="chip-s">Slide maker</span></div>
+<div class="chat__main reveal-seq">
+<div class="msg msg--me">How many days of annual leave can I carry over, and who approves it?</div>
+<div class="msg msg--ai"><span class="msg__meta">Claude Sonnet 4.5 · grounded in HR policies</span>You can carry over up to 5 days into the next year; anything above that needs your department head's approval<sup>[1]</sup>. Carried-over leave has to be used by 31 March<sup>[2]</sup>.<div class="src"><span>[1] Leave Policy §3.2</span><span>[2] HR FAQ, "Carry-over"</span></div></div>
+<div class="msg msg--me">Turn that into a one-slide summary for my team.</div>
+<div class="msg msg--ai"><span class="msg__meta">Slide maker agent</span>Done: one slide with the carry-over rule, the approval step and the deadline.<div class="acts"><span>⬇ PPTX</span><span>⬇ PDF</span><span>⬇ DOCX</span></div></div>
+</div></div></div>
 <h3>Under the hood</h3>
 <p>A Flask application on Azure App Service, with Microsoft sign-in through Azure AD, conversations and projects in Azure Table Storage, and ChromaDB for retrieval.</p>
 </div>
@@ -99,7 +109,7 @@
         <a class="next" href="survey_track_endorse.html" data-cursor="next">
             <div class="wrap next__inner">
                 <div>
-                    <span class="next__label">Next project — 05 / 28</span>
+                    <span class="next__label">Next project — 05 / 29</span>
                     <span class="next__title">Survey, Track &amp; Endorse <span class="next__arrow">→</span></span>
                 </div>
                 <img class="next__img" src="img/survey_track_endorse/card.webp" alt="" loading="lazy" style="view-transition-name: poster-survey_track_endorse">

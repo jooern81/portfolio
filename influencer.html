@@ -48,20 +48,21 @@
                 <div class="wrap">
                     <div class="p-hero__crumbs">
                         <a class="crumb" href="index.html#work"><span>←</span> All work</a>
-                        <span class="p-hero__count">02 / 28</span>
+                        <span class="p-hero__count">02 / 29</span>
                     </div>
                     <p class="p-hero__kicker">Optimally Stronger</p>
                     <h1 class="p-hero__title" data-split>An AI-Run Fitness Channel</h1>
                     <p class="p-hero__sub" data-reveal style="--d:.25s"><span class="hl">From PubMed citation to published YouTube Short, end to end</span></p>
                     <ul class="p-hero__tags" data-reveal style="--d:.35s"><li class="chip">AI &amp; ML</li><li class="chip">Code</li></ul>
                     <figure class="p-hero__media" data-reveal="scale" style="--d:.2s">
-                        <img src="img/influencer/yt_channel.webp" alt="Optimally Stronger An AI-Run Fitness Channel" width="1500" height="1012" class="framed" style="view-transition-name: poster-influencer">
+                        <img src="img/influencer/hero_mockup.webp" alt="" width="1600" height="1000" class="framed" style="view-transition-name: poster-influencer">
                     </figure>
                 </div>
             </section>
 
             <div class="article">
 <div class="portfolio-item-individual">
+<div class="stats stats--wide" data-powered><div class="stat"><div class="stat__n">80</div><div class="stat__l">Shorts published</div></div><div class="stat"><div class="stat__n">2</div><div class="stat__l">content streams</div></div><div class="stat"><div class="stat__n">6</div><div class="stat__l">pipeline stages</div></div><div class="stat"><div class="stat__n">100%</div><div class="stat__l">claims cited</div></div></div>
 <p><i>"I made this channel to teach myself. The AI curates the research. I apply it. You watch both."</i></p>
 <p>Optimally Stronger is a learning-in-public fitness channel on YouTube Shorts, run by a pipeline of agents that I steer through Claude Code rather than a UI. Two streams run in parallel: research notes curated by the AI, told through illustrated manuscript panels and narrated in my own cloned voice, and personal footage of me applying what the research found.</p>
 <div class="shorts"><iframe src="https://www.youtube-nocookie.com/embed/dc6bWOJ1t-g" title="Fat-soluble vs water-soluble vitamins" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe><iframe src="https://www.youtube-nocookie.com/embed/pJt02XK4tbY" title="Blood flow restriction training" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe><iframe src="https://www.youtube-nocookie.com/embed/iA0YuTuEwtM" title="Seed oils and omega-3 balance" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe><iframe src="https://www.youtube-nocookie.com/embed/MQWHzrHWoa4" title="Astaxanthin for recovery" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
@@ -74,8 +75,16 @@
 <li><b>Render and publish.</b> A vertical render with loudness normalisation, uploaded automatically through the YouTube Data API.</li>
 <li><b>Learn.</b> YouTube Analytics flows back in to steer the next topics.</li>
 </ol>
+<div class="sample claim"><div class="sample__h"><b>A real claim sheet</b><span class="sample__badge sample__badge--real">from the pipeline</span></div>
+<dl><dt>topic</dt><dd>Blood flow restriction training: how light weights with a band can build muscle almost like heavy lifting</dd>
+<dt>allowed claims</dt><dd>5, each with evidence, a confidence level (high · medium) and a hedge flag</dd>
+<dt>banned claims</dt><dd>39 phrasings the script is not allowed to make</dd>
+<dt>context required</dt><dd>3 caveats that must be said on screen</dd>
+<dt>references</dt><dd>[1] Centner C et al. 2019, Effects of Blood Flow Restriction Training on Muscular Strength and Hypertrophy: a systematic review and meta-analysis · <a href="https://pubmed.ncbi.nlm.nih.gov/30306467/" target="_blank" rel="noopener">PMID 30306467</a><br>[2] Lixandrão ME et al. 2018, Magnitude of muscle strength and mass adaptations between high-load resistance training versus low-load blood flow restriction training · <a href="https://pubmed.ncbi.nlm.nih.gov/29043659/" target="_blank" rel="noopener">PMID 29043659</a></dd></dl>
+<p style="margin-top:.9em;color:var(--muted)">This one became the Short "Blood flow restriction: light weights, serious muscle gains", embedded above.</p></div>
 <h3>Running it</h3>
 <p>Every video moves through a state machine from idea to published. Content lanes switch the persona and format, and personal-footage videos link back to the AI videos they follow up on. Scheduled jobs handle the nightly queue and analytics ingest, and the pipeline is covered by tests phase by phase. The channel has published 80 videos so far.</p>
+<div class="sample"><div class="sample__h"><b>The state machine</b><span class="sample__badge">sample snapshot</span></div><div class="board"><div class="board__col"><h6>Idea<span>2</span></h6><div class="board__card" style="--k:#a78bfa">Creatine timing: does it matter?</div><div class="board__card" style="--k:#a78bfa">Zone 2 cardio, honestly</div></div><div class="board__col"><h6>Researched<span>2</span></h6><div class="board__card" style="--k:#5de6f8">Sleep debt and strength</div><div class="board__card" style="--k:#5de6f8">Protein after 60</div></div><div class="board__col"><h6>Scripted<span>1</span></h6><div class="board__card" style="--k:#4ade80">Grip strength and longevity</div></div><div class="board__col"><h6>Illustrated<span>1</span></h6><div class="board__card" style="--k:#facc15">Kombucha gut-health claims</div></div><div class="board__col"><h6>Voiced<span>1</span></h6><div class="board__card" style="--k:#ff7a4d">Fasted cardio myths</div></div><div class="board__col"><h6>Published<span>3</span></h6><div class="board__card" style="--k:#12935a">Fat-soluble vs water-soluble vitamins</div><div class="board__card" style="--k:#12935a">Blood flow restriction</div><div class="board__card" style="--k:#12935a">Seed oils & omega-3</div></div></div><p style="margin-top:.8em;color:var(--muted)">Every video moves left to right; nothing publishes without its citations.</p></div>
 <p><img src="img/influencer/yt_grid.webp" alt="The Optimally Stronger Shorts grid" loading="lazy" decoding="async" width="1500" height="1012" class="framed">The Shorts grid: every panel is generated, every claim is cited</p>
 </div>
             </div>
@@ -84,7 +93,7 @@
         <a class="next" href="trading_signals.html" data-cursor="next">
             <div class="wrap next__inner">
                 <div>
-                    <span class="next__label">Next project — 03 / 28</span>
+                    <span class="next__label">Next project — 03 / 29</span>
                     <span class="next__title">Market Signals Bot <span class="next__arrow">→</span></span>
                 </div>
                 <img class="next__img" src="img/trading_signals/card.webp" alt="" loading="lazy" style="view-transition-name: poster-trading_signals">
